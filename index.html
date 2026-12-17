@@ -227,6 +227,8 @@ function quickAdd(){
 $("#addBtn").onclick=quickAdd;
 $("#q").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))quickAdd()});
 $("#q").addEventListener("input",()=>grow($("#q")));
+// سومین شرط توقف میکروفون: لمس کادر متن (آمدن کیبورد)
+$("#q").addEventListener("focus",()=>{if(micOn)micStop()});
 $("#eText").addEventListener("input",()=>grow($("#eText")));
 
 /* ---------- ویرایش ---------- */
