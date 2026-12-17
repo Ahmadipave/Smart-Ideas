@@ -1294,23 +1294,126 @@ ${raw}`;
       document.getElementById("aiReviewCard").classList.remove("active");
     };
 
-    // Voice input
+// Voice input (manual toggle + 10s silence timeout + continuous speech)
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SpeechRec) {
       const rec = new SpeechRec();
       rec.lang = "fa-IR";
+      rec.continuous = true;
+      rec.interimResults = true;
+
       const micBtn = document.getElementById("micBtn");
+      const ta = document.getElementById("ideaTextarea");
+
+      let isRecording = false;
+      let manualStop = false;
+      let silenceTimer = null;
+      let baseText = "";
+      let finalTranscript = "";
+
+      const clearSilenceTimer = () => {
+        if (silenceTimer) {
+          clearTimeout(silenceTimer);
+          silenceTimer = null;
+        }
+      };
+
+      const resetSilenceTimer = () => {
+        clearSilenceTimer();
+        silenceTimer = setTimeout(() => {
+          if (isRecording) {
+            manualStop = true;
+            rec.stop();
+          }
+        }, 10000); // 10 seconds of silence
+      };
+
+      const stopRecording = () => {
+        manualStop = true;
+        clearSilenceTimer();
+        isRecording = false;
+        micBtn.classList.remove("recording");
+        try {
+          rec.stop();
+        } catch (e) {}
+      };
+
       micBtn.onclick = () => {
+        if (isRecording) {
+          stopRecording();
+        } else {
+          manualStop = false;
+          baseText = ta.value ? ta.value.trimEnd() + " " : "";
+          finalTranscript = "";
+          try {
+            rec.start();
+          } catch (e) {
+            isRecording = false;
+            micBtn.classList.remove("recording");
+          }
+        }
+      };
+
+      rec.onstart = () => {
+        isRecording = true;
         micBtn.classList.add("recording");
-        rec.start();
+        resetSilenceTimer();
       };
+
+      rec.onspeechstart = () => {
+        if (isRecording) resetSilenceTimer();
+      };
+
+      rec.onsoundstart = () => {
+        if (isRecording) resetSilenceTimer();
+      };
+
       rec.onresult = (ev) => {
-        const transcript = ev.results[0][0].transcript;
-        const ta = document.getElementById("ideaTextarea");
-        ta.value = ta.value ? (ta.value + " " + transcript) : transcript;
+        resetSilenceTimer();
+        let interimTranscript = "";
+        let latestFinal = "";
+
+        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+          const res = ev.results[i];
+          const txt = res[0].transcript;
+          if (res.isFinal) {
+            latestFinal += txt + " ";
+          } else {
+            interimTranscript += txt;
+          }
+        }
+
+        if (latestFinal) {
+          finalTranscript += latestFinal;
+        }
+
+        ta.value = (baseText + finalTranscript + interimTranscript).trimStart();
       };
-      rec.onend = () => micBtn.classList.remove("recording");
-      rec.onerror = () => micBtn.classList.remove("recording");
+
+      rec.onend = () => {
+        // Some browsers close a continuous session automatically even without 10s silence;
+        // restart unless user clicked stop or 10s silence timeout fired.
+        if (isRecording && !manualStop) {
+          try {
+            rec.start();
+            return;
+          } catch (e) {}
+        }
+        clearSilenceTimer();
+        isRecording = false;
+        micBtn.classList.remove("recording");
+        ta.value = ta.value.trim();
+      };
+
+      rec.onerror = (ev) => {
+        if (ev.error === "no-speech" && isRecording && !manualStop) {
+          resetSilenceTimer();
+          return;
+        }
+        clearSilenceTimer();
+        isRecording = false;
+        micBtn.classList.remove("recording");
+      };
     } else {
       document.getElementById("micBtn").style.display = "none";
     }
