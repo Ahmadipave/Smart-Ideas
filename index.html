@@ -666,7 +666,7 @@
       <!-- تب هوش مصنوعی -->
       <div class="s-section" id="sec-ai">
         <p style="font-size:0.85rem;color:var(--muted);margin-bottom:12px;">
-          با وارد کردن کلید رایگان Gemini API، وقتی دکمه <strong>«✨ تحلیل با AI»</strong> را بزنید، متن شما بر اساس لحن و معنا تحلیل شده، کارهای متفاوت از هم تفکیک می‌شوند و برای هر کدام عنوان کوتاه/متوسط، دسته‌بندی، اولویت و زمان یادآور پیشنهاد می‌شود.
+          با وارد کردن کلید رایگان Gemini API، وقتی دکمه <strong>«✨ تحلیل با AI»</strong> را بزنید، متن شما بر اساس واژه‌ها، لحن و معنا تحلیل شده، کارهای متفاوت از هم تفکیک می‌شوند و برای هر کدام عنوان کوتاه/متوسط، دسته‌بندی واقعی، اولویت و زمان یادآور پیشنهاد می‌شود.
         </p>
         <div class="form-group">
           <label>کلید Gemini API</label>
@@ -939,10 +939,48 @@
       document.getElementById("ideaTextarea").value = "";
     }
 
+    function resolveAiCategory(aiCatName, titleText) {
+      const clean = String(aiCatName || "").trim();
+      if (clean) {
+        const exact = state.categories.find(c => c.name.trim() === clean || c.id === clean);
+        if (exact) return exact.id;
+        const partial = state.categories.find(c =>
+          c.name.trim().includes(clean) || clean.includes(c.name.trim())
+        );
+        if (partial) return partial.id;
+      }
+      // اگر مدل نام دسته‌ای نامتطابق داد، بر اساس متن عنوان بسنج، نه اینکه کورکورانه به اولی (پژوهشی) بچسبد
+      const combined = `${clean} ${titleText || ""}`;
+      if (/پژوهش|مقاله|تحقیق|فرمول|مدل|فضازمان|کوانتوم|نظریه|مطالعه/.test(combined)) {
+        const r = state.categories.find(c => c.id === "research");
+        if (r) return r.id;
+      }
+      if (/دانشجو|کلاس|تمرین|جزوه|امتحان|استاد|دانشگاه|ارزشیابی/.test(combined)) {
+        const s = state.categories.find(c => c.id === "student");
+        if (s) return s.id;
+      }
+      if (/اداری|پرونده|ترفیع|همکار|جلسه|مکاتبه|نامه|گزارش|فایل|کار/.test(combined)) {
+        const w = state.categories.find(c => c.id === "work");
+        if (w) return w.id;
+      }
+      const p = state.categories.find(c => c.id === "personal");
+      return p ? p.id : (state.categories[0] ? state.categories[0].id : "");
+    }
+
+    function deriveShortTitle(rawText) {
+      const cleaned = String(rawText || "")
+        .replace(/^(یادم باشه|باید|لطفا|لطفاً|یه کار|یک کار)\s*/i, "")
+        .trim();
+      const words = cleaned.split(/\s+/).filter(Boolean);
+      if (words.length <= 7) return cleaned;
+      return words.slice(0, 7).join(" ") + "…";
+    }
+
     async function analyzeWithAi() {
       const raw = document.getElementById("ideaTextarea").value.trim();
       if (!raw) return;
-      if (!state.settings.geminiKey) {
+      const apiKey = (state.settings.geminiKey || "").trim();
+      if (!apiKey) {
         alert("ابتدا کلید Gemini API را از بخش «⚙️ تنظیمات > هوش مصنوعی» وارد کنید.");
         return;
       }
@@ -953,7 +991,8 @@
 
       try {
         const catNames = state.categories.map(c => c.name).join("، ");
-        const nowStr = new Date().toLocaleString("fa-IR", {
+        const nowDate = new Date();
+        const nowStr = nowDate.toLocaleString("fa-IR", {
           weekday: "long",
           year: "numeric",
           month: "2-digit",
@@ -961,59 +1000,78 @@
           hour: "2-digit",
           minute: "2-digit"
         });
-        const nowIsoLocal = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+        const nowIsoLocal = new Date(nowDate.getTime() - nowDate.getTimezoneOffset() * 60000)
+          .toISOString()
+          .slice(0, 16);
 
-        const prompt = `تو یک دستیار دقیق مدیریت کار و ایده هستی.
-زمان دقیق اکنون (مرجع محاسبه روزها و تاریخ‌ها): ${nowStr} (${nowIsoLocal})
+        const prompt = `شما یک موتور دقیق استخراج و سازمان‌دهی کارها و ایده‌ها هستید.
+زمان دقیق اکنون (مرجع محاسبه روزهای هفته و تاریخ‌ها): ${nowStr} (${nowIsoLocal})
 
-متن زیر را بر اساس واژه‌ها، لحن، معنا و ارتباط زمانی/منطقی جملات با دقت تحلیل کن و موارد زیر را انجام بده:
-1. تفکیک کارهای مجزا: اگر در متن بیش از یک کار، ایده، تماس یا وظیفه وجود دارد (حتی اگر به‌صورت علت و معلول، پیش‌نیاز، «چون باید...»، «قبلش...»، «بعدش...» یا در روزهای مختلف آمده‌اند)، هر کدام را یک آیتم کاملاً مستقل در آرایه items قرار بده.
-2. عنوان کوتاه یا متوسط: برای هر آیتم، یک عنوان گویا، کوتاه یا متوسط (۳ تا ۱۰ کلمه) بنویس که اصل کار را دقیق بیان کند. کل متن خام را در یک آیتم کپی نکن.
-3. تشخیص واقعی دسته‌بندی: از میان این گزینه‌ها دقیقاً مرتبط‌ترین دسته‌بندی را برای هر آیتم انتخاب کن: ${catNames}
-4. تشخیص واقعی اولویت: بر اساس لحن، فوریت، اهمیت، و وابستگی زمانی (مثلاً کار پیش‌نیاز یا دارای ضرب‌الاجل نزدیک)، عددی بین 1 تا 5 تعیین کن (5 بسیار مهم/فوری، 1 خیلی کم‌اهمیت). از عدد پیش‌فرض تکراری برای همه استفاده نکن.
-5. تاریخ و ساعت یادآور: اگر در متن به زمان یا روز مشخصی (مثل فردا، شنبه، یکشنبه، هفته بعد) برای آن کار اشاره شده، آن را با توجه به زمان اکنون به فرمت دقیق YYYY-MM-DDTHH:mm تبدیل کن (اگر ساعت ذکر نشده ساعت 09:00 بگذار). اگر زمانی ذکر نشده رشته خالی "" بگذار.
+متن کاربر را با دقت کامل از نظر واژه‌ها، لحن، معنا، علت و معلول، پیش‌نیازها و ترتیب زمانی بررسی کنید و دستورهای زیر را دقیقاً اجرا کنید:
 
-فقط JSON معتبر برگردان و هیچ توضیح اضافه ننویس:
-{"items":[{"title":"...","category":"...","priority":4,"reminderDateTimeLocal":""}]}
+1. تفکیک کارهای متفاوت: اگر در متن بیش از یک کار، ایده، تماس یا وظیفه وجود دارد — چه هم‌زمان باشند، چه با واژه‌هایی مثل «و»، «همچنین»، «چون باید»، «تا اینکه»، «قبلش»، «بعدش» به هم وصل شده باشند و چه در روزهای مختلف باشند — هر کدام را به عنوان یک آبجکت مستقل و جداگانه در آرایه items قرار دهید. (مثلاً اگر کاربر می‌گوید «شنبه با آقای ... صحبت کنم تا فایل‌ها رو تایید کنه چون باید یکشنبه ترفیع رو پر کنم»، این دو کار مجزا با دو زمان متفاوت است و باید دو آیتم جدا ساخته شود).
+2. عنوان کوتاه یا متوسط: از دل توضیحاتِ هر کار، یک عنوان شفاف، کوتاه یا متوسط (حدود ۳ تا ۸ کلمه) استخراج کنید که اصلِ همان کار را بگوید. کل جمله خام را در یک عنوان نریزید. اگر کار دوم به کار اول وابسته یا پس از آن است، در صورت نیاز اشاره کوتاه و طبیعی به ترتیب آن در عنوان بدهید.
+3. تشخیص دقیق دسته‌بندی بدون تحمیل پیش‌فرض: دسته‌بندی را فقط و فقط بر اساس معنای واقعی همان کار از میان این دسته‌ها انتخاب کنید: [${catNames}].
+   - به هیچ وجه کارهای روزمره خانه، خرید، سلامت یا شخصی (مثل «جارو کشیدن خانه») را «پژوهشی» یا «دانشجویی» نگذارید. اگر هیچ دسته‌ای کاملاً منطبق نبود، نزدیک‌ترین گزینه معنایی را (مانند «شخصی» یا «کاری») انتخاب کنید.
+4. تشخیص دقیق اولویت (۱ تا ۵): بر اساس لحن، فوریت، اهمیت و جایگاه زمانی کار، عددی بین 1 تا 5 انتخاب کنید (5 = بسیار فوری/مهم، 3 = متوسط، 1 = کم‌اهمیت/حاشیه‌ای). برای کارهای متفاوت، اولویت را متناسب با اهمیت واقعی همان کار بدهید.
+5. استخراج زمان یادآور: اگر برای آن کار روز یا زمان مشخصی (مانند فردا، شنبه، یکشنبه، هفته بعد، ساعت خاص) ذکر شده، بر اساس زمان اکنون به فرمت دقیق YYYY-MM-DDTHH:mm تبدیل کنید (در صورت نبود ساعت، 09:00 بگذارید). اگر زمانی مطرح نشده، رشته خالی "" بگذارید.
 
-متن کاربر:
+فقط و فقط یک JSON معتبر برگردانید (بدون markdown یا توضیح اضافه):
+{"items":[{"title":"...","category":"...","priority":3,"reminderDateTimeLocal":""}]}
+
+متن ورودی:
 ${raw}`;
 
         const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.settings.geminiKey)}`,
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               contents: [{ parts: [{ text: prompt }] }],
-              generationConfig: { responseMimeType: "application/json", temperature: 0.2 }
+              generationConfig: {
+                responseMimeType: "application/json",
+                temperature: 0.15
+              }
             })
           }
         );
+
         const data = await res.json();
-        const jsonStr = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+        if (!res.ok || data.error) {
+          const msg = data?.error?.message || `خطای HTTP ${res.status}`;
+          throw new Error(msg);
+        }
+
+        const jsonStr = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!jsonStr) {
+          throw new Error("پاسخ خالی از مدل دریافت شد.");
+        }
+
         const parsed = JSON.parse(jsonStr);
-        const list = Array.isArray(parsed.items) && parsed.items.length ? parsed.items : [{
-          title: raw.slice(0, 80),
-          category: state.categories[0]?.name || "",
-          priority: 3,
-          reminderDateTimeLocal: ""
-        }];
+        const list = Array.isArray(parsed.items) && parsed.items.length
+          ? parsed.items
+          : [{
+              title: deriveShortTitle(raw),
+              category: "",
+              priority: 3,
+              reminderDateTimeLocal: ""
+            }];
 
         pendingAiProposals = list.map(it => {
-          const catRaw = String(it.category || "").trim();
-          const matchedCat =
-            state.categories.find(c => c.name === catRaw || c.id === catRaw) ||
-            state.categories.find(c => catRaw && (c.name.includes(catRaw) || catRaw.includes(c.name))) ||
-            state.categories[0];
+          const titleVal = String(it.title || "").trim() || deriveShortTitle(raw);
+          const resolvedCatId = resolveAiCategory(it.category, titleVal);
+          const priNum = Number(it.priority);
+          const priorityVal = Number.isFinite(priNum) ? Math.min(5, Math.max(1, Math.round(priNum))) : 3;
+          const remVal = it.reminderDateTimeLocal && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(it.reminderDateTimeLocal)
+            ? it.reminderDateTimeLocal.slice(0, 16)
+            : "";
 
           return {
-            title: String(it.title || raw).trim(),
-            categoryId: matchedCat ? matchedCat.id : "",
-            priority: Math.min(5, Math.max(1, Number(it.priority) || 3)),
-            reminderLocal: it.reminderDateTimeLocal && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(it.reminderDateTimeLocal)
-              ? it.reminderDateTimeLocal.slice(0, 16)
-              : ""
+            title: titleVal,
+            categoryId: resolvedCatId,
+            priority: priorityVal,
+            reminderLocal: remVal
           };
         });
 
@@ -1021,7 +1079,7 @@ ${raw}`;
         saveDraftState();
         renderAiReviewCard();
       } catch (err) {
-        alert("خطا در دریافت پاسخ از هوش مصنوعی. کلید API و اتصال اینترنت را بررسی کنید.");
+        alert("خطا در ارتباط با هوش مصنوعی:\n" + (err && err.message ? err.message : "کلید API یا اتصال اینترنت را بررسی کنید."));
       } finally {
         aiBtn.disabled = false;
         aiBtn.textContent = "✨ تحلیل با AI";
@@ -1386,7 +1444,7 @@ ${raw}`;
             manualStop = true;
             rec.stop();
           }
-        }, 10000); // 10 seconds of silence
+        }, 10000);
       };
 
       const stopRecording = () => {
