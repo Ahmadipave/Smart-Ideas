@@ -17,7 +17,6 @@
       --accent-soft: #eef2ff;
       --success: #16a34a;
       --danger: #dc2626;
-      --warning: #d97706;
       --shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.08);
       --radius: 16px;
     }
@@ -29,7 +28,7 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --border: #334155;
-      --accent-soft: rgba(79, 70, 229, 0.18);
+      --accent-soft: rgba(79, 70, 229, 0.2);
       --shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.55);
     }
 
@@ -46,7 +45,7 @@
       color: var(--text);
       line-height: 1.65;
       min-height: 100vh;
-      transition: background 0.25s ease, color 0.25s ease;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     button, input, select, textarea {
@@ -55,9 +54,12 @@
     }
 
     .container {
-      max-width: 1240px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 20px 16px 60px;
+      padding: 20px 16px 70px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
     }
 
     header {
@@ -67,48 +69,41 @@
       padding: 16px 20px;
       box-shadow: var(--shadow);
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 18px;
+      gap: 12px;
     }
 
     .brand h1 {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .brand p {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
     }
 
     .btn {
       border: 1px solid var(--border);
       background: var(--surface-2);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 0.86rem;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
+      text-decoration: none;
     }
 
-    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
 
     .btn-primary {
       background: var(--accent);
@@ -116,159 +111,84 @@
       border-color: var(--accent);
     }
 
-    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-ai {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
 
     .btn-danger {
       color: var(--danger);
-      border-color: rgba(220, 38, 38, 0.3);
-      background: rgba(220, 38, 38, 0.06);
+      border-color: rgba(220, 38, 38, 0.32);
+      background: rgba(220, 38, 38, 0.07);
     }
 
     .btn-success {
       color: var(--success);
-      border-color: rgba(22, 163, 74, 0.3);
-      background: rgba(22, 163, 74, 0.07);
-    }
-
-    .theme-dots {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 8px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-    }
-
-    .dot {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      cursor: pointer;
-    }
-
-    .dot.active { border-color: var(--text); transform: scale(1.12); }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .stat-card .label { font-size: 0.8rem; color: var(--muted); }
-    .stat-card .value { font-size: 1.45rem; font-weight: 800; margin-top: 2px; }
-
-    .main-grid {
-      display: grid;
-      grid-template-columns: 420px 1fr;
-      gap: 18px;
-      align-items: start;
-    }
-
-    @media (max-width: 960px) {
-      .main-grid { grid-template-columns: 1fr; }
+      border-color: rgba(22, 163, 74, 0.32);
+      background: rgba(22, 163, 74, 0.08);
     }
 
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 20px;
       box-shadow: var(--shadow);
     }
 
-    .panel-title {
-      font-size: 1rem;
-      font-weight: 800;
-      margin-bottom: 12px;
+    .panel-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-    }
-
-    .chat-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      height: 290px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
       gap: 10px;
       margin-bottom: 12px;
     }
 
-    .msg {
-      max-width: 88%;
-      padding: 10px 13px;
+    .panel-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+
+    textarea.idea-input {
+      width: 100%;
+      min-height: 125px;
+      resize: vertical;
+      padding: 14px;
       border-radius: 14px;
-      font-size: 0.88rem;
-      white-space: pre-line;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.96rem;
+      line-height: 1.7;
+      margin-bottom: 12px;
     }
 
-    .msg.bot {
-      align-self: flex-start;
-      background: var(--surface);
-      border: 1px solid var(--border);
+    textarea.idea-input:focus,
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
     }
 
-    .msg.user {
-      align-self: flex-end;
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .quick-chips {
+    .composer-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .chip {
-      font-size: 0.78rem;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      cursor: pointer;
-      transition: 0.15s;
-    }
-
-    .chip:hover {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .input-row {
+    .composer-left,
+    .composer-right {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
       align-items: center;
-    }
-
-    .input-row input[type="text"],
-    .input-row input[type="datetime-local"],
-    select,
-    input[type="text"],
-    input[type="password"] {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      font-size: 0.88rem;
     }
 
     .mic-btn.recording {
@@ -280,14 +200,116 @@
 
     @keyframes pulse {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.6; }
+      50% { opacity: 0.65; }
     }
+
+    .prompt-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .prompt-box.active {
+      display: flex;
+    }
+
+    .prompt-text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: pre-line;
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .review-card {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--accent);
+      background: var(--surface-2);
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .review-card.active {
+      display: flex;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .field-box label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field-box input,
+    .field-box select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.86rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .stat-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+    }
+
+    .stat-card .label { font-size: 0.78rem; color: var(--muted); }
+    .stat-card .value { font-size: 1.3rem; font-weight: 800; }
 
     .tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 7px;
+      margin-bottom: 12px;
     }
 
     .tab {
@@ -295,7 +317,7 @@
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-2);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -308,13 +330,23 @@
 
     .filters-bar {
       display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
       gap: 8px;
       margin-bottom: 14px;
     }
 
     @media (max-width: 720px) {
       .filters-bar { grid-template-columns: 1fr 1fr; }
+    }
+
+    .filters-bar input,
+    .filters-bar select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.85rem;
     }
 
     .items-list {
@@ -327,7 +359,7 @@
       border: 1px solid var(--border);
       background: var(--surface-2);
       border-radius: 14px;
-      padding: 14px;
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -355,7 +387,7 @@
     .priority-pill {
       font-size: 0.78rem;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
@@ -364,6 +396,7 @@
     .item-title {
       font-size: 0.96rem;
       font-weight: 700;
+      white-space: pre-line;
     }
 
     .item-meta {
@@ -371,20 +404,20 @@
       color: var(--muted);
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
     }
 
     .item-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 2px;
     }
 
+    /* Settings Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.58);
       display: none;
       align-items: center;
       justify-content: center;
@@ -398,7 +431,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      max-width: 540px;
+      max-width: 620px;
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
@@ -411,17 +444,85 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .settings-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .s-tab {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .s-tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .s-section { display: none; }
+    .s-section.active { display: block; }
+
+    .theme-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 10px 0 16px;
+    }
+
+    .theme-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .theme-choice.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .color-swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
     }
 
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 5px; }
+    .form-group input[type="text"],
+    .form-group input[type="password"] {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.88rem;
+    }
 
     .cat-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
     .cat-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 12px;
+      padding: 9px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -429,9 +530,15 @@
 
     .empty-state {
       text-align: center;
-      padding: 36px 16px;
+      padding: 32px 16px;
       color: var(--muted);
       font-size: 0.9rem;
+    }
+
+    .status-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 6px;
     }
   </style>
 </head>
@@ -440,130 +547,176 @@
     <header>
       <div class="brand">
         <h1>🧠 سامانه هوشمند ایده‌ها، کارها و یادآورها</h1>
-        <p>ثبت سریع، پرسش دسته‌بندی و اولویت (۱ تا ۵)، یادآور دقیق و بایگانی منظم</p>
+        <p>ثبت سریع، تحلیل اختیاری با هوش مصنوعی، اولویت ۱ تا ۵ و یادآورهای دقیق</p>
       </div>
-      <div class="toolbar">
-        <div class="theme-dots" title="انتخاب رنگ تم">
-          <button class="dot active" data-theme-color="indigo" style="background:#4f46e5"></button>
-          <button class="dot" data-theme-color="emerald" style="background:#059669"></button>
-          <button class="dot" data-theme-color="rose" style="background:#e11d48"></button>
-          <button class="dot" data-theme-color="amber" style="background:#d97706"></button>
-          <button class="dot" data-theme-color="sky" style="background:#0284c7"></button>
-        </div>
-        <button class="btn" id="darkModeBtn">🌙 حالت شب</button>
-        <button class="btn" id="openCatModalBtn">🏷️ دسته‌بندی‌ها</button>
-        <button class="btn" id="openAiModalBtn">🤖 هوش مصنوعی</button>
-        <button class="btn" id="exportBtn">💾 پشتیبان</button>
-        <button class="btn" id="importTriggerBtn">📂 بازیابی</button>
-        <input type="file" id="importFileInput" accept=".json" style="display:none" />
-      </div>
+      <button class="btn" id="openSettingsBtn">⚙️ تنظیمات</button>
     </header>
 
-    <section class="stats-grid" id="statsGrid"></section>
+    <!-- بالا: کادر بزرگ نوشتن ایده/کار -->
+    <section class="panel">
+      <div class="panel-header">
+        <span class="panel-title">✍️ ثبت ایده، تماس یا کار جدید</span>
+        <button class="btn" id="clearComposerBtn" style="padding:5px 10px;font-size:0.78rem;">پاک کردن</button>
+      </div>
 
-    <div class="main-grid">
-      <section class="panel">
-        <div class="panel-title">
-          <span>💬 دستیار ثبت و اولویت‌بندی</span>
-          <button class="btn" id="resetChatBtn" style="padding:4px 9px;font-size:0.78rem;">شروع مجدد</button>
-        </div>
-        <div class="chat-box" id="chatBox"></div>
-        <div class="quick-chips" id="quickChips"></div>
-        <div class="input-row">
-          <input type="text" id="chatInput" placeholder="ایده، تماس یا کار خود را بنویسید یا بگویید..." autocomplete="off" />
-          <button class="btn mic-btn" id="micBtn" title="ورودی صوتی فارسی">🎙️</button>
-          <button class="btn btn-primary" id="sendBtn">ارسال</button>
-        </div>
-        <div id="customDateRow" style="display:none;margin-top:10px;" class="input-row">
-          <input type="datetime-local" id="customDateInput" />
-          <button class="btn btn-primary" id="confirmCustomDateBtn">تأیید زمان</button>
-        </div>
-      </section>
+      <textarea
+        id="ideaTextarea"
+        class="idea-input"
+        placeholder="ایده، موضوع پژوهشی، کار دانشجویی، تماس یا یادآوری خود را اینجا با جزئیات بنویسید یا با میکروفون بگویید..."
+      ></textarea>
 
-      <section class="panel">
-        <div class="panel-title">
-          <span>📋 فهرست ایده‌ها و کارها</span>
-          <span id="activeCountLabel" style="font-size:0.82rem;color:var(--muted);"></span>
+      <div class="composer-actions">
+        <div class="composer-left">
+          <button class="btn btn-primary" id="saveDirectBtn">💾 ثبت و تعیین جزئیات</button>
+          <button class="btn btn-ai" id="analyzeAiBtn">✨ تحلیل با AI</button>
+          <button class="btn mic-btn" id="micBtn" title="ورودی صوتی فارسی">🎙️ صحبت کردن</button>
         </div>
-
-        <div class="tabs" id="categoryTabs"></div>
-
-        <div class="filters-bar">
-          <input type="text" id="searchInput" placeholder="🔎 جستجو در عنوان..." />
-          <select id="priorityFilter">
-            <option value="all">همه اولویت‌ها (۱ تا ۵)</option>
-            <option value="5">اولویت ۵ (بسیار بالا)</option>
-            <option value="4">اولویت ۴ (بالا)</option>
-            <option value="3">اولویت ۳ (متوسط)</option>
-            <option value="2">اولویت ۲ (پایین)</option>
-            <option value="1">اولویت ۱ (خیلی پایین)</option>
-          </select>
-          <select id="reminderFilter">
-            <option value="all">همه موارد</option>
-            <option value="has_reminder">دارای یادآور</option>
-            <option value="due_soon">سررسید گذشته یا امروز</option>
-          </select>
-          <select id="sortSelect">
-            <option value="priority_desc">مرتب‌سازی: اولویت بیشتر</option>
-            <option value="reminder_asc">نزدیک‌ترین یادآور</option>
-            <option value="newest">جدیدترین ثبت</option>
-          </select>
+        <div class="composer-right">
+          <span class="status-note" id="aiStatusHint"></span>
         </div>
+      </div>
 
-        <div class="items-list" id="itemsList"></div>
-      </section>
-    </div>
+      <!-- مرحله پرسش جزئیات (وقتی ثبت مستقیم زده می‌شود) -->
+      <div class="prompt-box" id="promptBox">
+        <div class="prompt-text" id="promptText"></div>
+        <div class="chips-row" id="promptChips"></div>
+        <div id="customDateWrap" style="display:none;gap:8px;align-items:center;flex-wrap:wrap;">
+          <input type="datetime-local" id="customDateInput" style="padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface);" />
+          <button class="btn btn-primary" id="applyCustomDateBtn">تایید تاریخ و ساعت</button>
+        </div>
+      </div>
+
+      <!-- کارت تایید پس از پاسخ هوش مصنوعی -->
+      <div class="review-card" id="aiReviewCard">
+        <div style="font-weight:800;font-size:0.92rem;">🤖 پیشنهاد هوش مصنوعی — لطفاً پیش از ثبت، موارد زیر را تایید یا اصلاح کنید:</div>
+        <div id="aiReviewItems" style="display:flex;flex-direction:column;gap:10px;"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-success" id="confirmAiItemsBtn">✓ تایید و ثبت در لیست</button>
+          <button class="btn btn-danger" id="cancelAiItemsBtn">لغو</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- پایین: آمار، فیلترها و لیست موارد ذخیره شده -->
+    <section class="panel">
+      <div class="panel-header">
+        <span class="panel-title">📋 فهرست کارها و ایده‌های ذخیره شده</span>
+        <span id="itemsCountLabel" style="font-size:0.84rem;color:var(--muted);"></span>
+      </div>
+
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="tabs" id="categoryTabs"></div>
+
+      <div class="filters-bar">
+        <input type="text" id="searchInput" placeholder="🔎 جستجو در عنوان..." />
+        <select id="priorityFilter">
+          <option value="all">همه اولویت‌ها (۱ تا ۵)</option>
+          <option value="5">اولویت ۵ (بسیار بالا)</option>
+          <option value="4">اولویت ۴ (بالا)</option>
+          <option value="3">اولویت ۳ (متوسط)</option>
+          <option value="2">اولویت ۲ (پایین)</option>
+          <option value="1">اولویت ۱ (خیلی پایین)</option>
+        </select>
+        <select id="reminderFilter">
+          <option value="all">همه یادآورها</option>
+          <option value="has_reminder">دارای یادآور</option>
+          <option value="due_soon">امروز یا سررسید گذشته</option>
+        </select>
+        <select id="sortSelect">
+          <option value="priority_desc">مرتب‌سازی: اولویت بیشتر</option>
+          <option value="reminder_asc">نزدیک‌ترین یادآور</option>
+          <option value="newest">جدیدترین ثبت</option>
+        </select>
+      </div>
+
+      <div class="items-list" id="itemsList"></div>
+    </section>
   </div>
 
-  <!-- Modal Categories -->
-  <div class="modal-backdrop" id="catModal">
+  <!-- پنجره یکپارچه تنظیمات -->
+  <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
       <div class="modal-header">
-        <h3>🏷️ مدیریت دسته‌بندی‌ها</h3>
-        <button class="btn" data-close-modal="catModal">✕</button>
+        <h3>⚙️ تنظیمات سامانه</h3>
+        <button class="btn" id="closeSettingsBtn">✕</button>
       </div>
-      <div class="form-group">
-        <label>نام دسته‌بندی جدید</label>
-        <input type="text" id="newCatName" placeholder="مثلاً: پژوهشی، دانشجویی، تدریس، شخصی..." />
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;" class="form-group">
-        <div>
-          <label>ایموجی</label>
-          <input type="text" id="newCatIcon" value="📌" maxlength="4" />
-        </div>
-        <div>
-          <label>رنگ برچسب</label>
-          <input type="color" id="newCatColor" value="#4f46e5" style="width:100%;height:40px;border:none;background:transparent;" />
-        </div>
-      </div>
-      <button class="btn btn-primary" id="addCatBtn" style="width:100%;justify-content:center;">افزودن دسته‌بندی</button>
-      <div class="cat-list" id="catList"></div>
-    </div>
-  </div>
 
-  <!-- Modal AI -->
-  <div class="modal-backdrop" id="aiModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3>🤖 تنظیمات هوش مصنوعی (Gemini API)</h3>
-        <button class="btn" data-close-modal="aiModal">✕</button>
+      <div class="settings-tabs">
+        <button class="s-tab active" data-s-tab="appearance">🎨 ظاهر و تم</button>
+        <button class="s-tab" data-s-tab="categories">🏷️ دسته‌بندی‌ها</button>
+        <button class="s-tab" data-s-tab="ai">🤖 هوش مصنوعی</button>
+        <button class="s-tab" data-s-tab="backup">💾 پشتیبان و بازیابی</button>
       </div>
-      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:12px;">
-        در حالت عادی برنامه بدون نیاز به API کار می‌کند. در صورت وارد کردن کلید Gemini API، می‌توانید متن‌های طولانی یا چند ایده را یک‌جا وارد کنید تا دسته‌بندی، اولویت و زمان یادآور آن‌ها را خودکار استخراج کند.
-      </p>
-      <div class="form-group">
-        <label>کلید API (ذخیره محلی در مرورگر)</label>
-        <input type="password" id="geminiKeyInput" placeholder="AIza..." />
+
+      <!-- تب ظاهر و تم -->
+      <div class="s-section active" id="sec-appearance">
+        <div class="form-group">
+          <label>حالت نمایش</label>
+          <button class="btn" id="toggleDarkBtn">🌙 فعال کردن حالت شب</button>
+        </div>
+        <div class="form-group">
+          <label>انتخاب رنگ اصلی تم</label>
+          <div class="theme-row">
+            <button class="theme-choice" data-theme-val="indigo"><span class="color-swatch" style="background:#4f46e5"></span>نیلی</button>
+            <button class="theme-choice" data-theme-val="emerald"><span class="color-swatch" style="background:#059669"></span>زمردی</button>
+            <button class="theme-choice" data-theme-val="rose"><span class="color-swatch" style="background:#e11d48"></span>رز</button>
+            <button class="theme-choice" data-theme-val="amber"><span class="color-swatch" style="background:#d97706"></span>کهربایی</button>
+            <button class="theme-choice" data-theme-val="sky"><span class="color-swatch" style="background:#0284c7"></span>آبی آسمانی</button>
+          </div>
+        </div>
       </div>
-      <div style="display:flex;gap:8px;">
-        <button class="btn btn-primary" id="saveAiKeyBtn">ذخیره کلید</button>
-        <button class="btn btn-danger" id="clearAiKeyBtn">حذف کلید</button>
+
+      <!-- تب دسته‌بندی‌ها -->
+      <div class="s-section" id="sec-categories">
+        <div class="form-group">
+          <label>نام دسته‌بندی جدید</label>
+          <input type="text" id="newCatName" placeholder="مثلاً: پژوهشی، دانشجویی، تدریس، شخصی..." />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;" class="form-group">
+          <div>
+            <label>ایموجی</label>
+            <input type="text" id="newCatIcon" value="📌" maxlength="4" style="width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);" />
+          </div>
+          <div>
+            <label>رنگ برچسب</label>
+            <input type="color" id="newCatColor" value="#4f46e5" style="width:100%;height:40px;border:none;background:transparent;" />
+          </div>
+        </div>
+        <button class="btn btn-primary" id="addCatBtn" style="width:100%;">افزودن دسته‌بندی جدید</button>
+        <div class="cat-list" id="catList"></div>
+      </div>
+
+      <!-- تب هوش مصنوعی -->
+      <div class="s-section" id="sec-ai">
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:12px;">
+          با وارد کردن کلید رایگان Gemini API، وقتی دکمه <strong>«✨ تحلیل با AI»</strong> را بزنید، متن شما برای استخراج عنوان، دسته‌بندی، اولویت (۱ تا ۵) و زمان پیشنهادی یادآور تحلیل می‌شود و پیش از ذخیره، برای تایید به شما نمایش داده خواهد شد.
+        </p>
+        <div class="form-group">
+          <label>کلید Gemini API</label>
+          <input type="password" id="geminiKeyInput" placeholder="AIza..." />
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-primary" id="saveAiKeyBtn">ذخیره کلید</button>
+          <button class="btn btn-danger" id="clearAiKeyBtn">حذف کلید</button>
+        </div>
+      </div>
+
+      <!-- تب پشتیبان و بازیابی -->
+      <div class="s-section" id="sec-backup">
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:14px;">
+          پیش از اضافه کردن قابلیت‌های جدید یا تغییر مرورگر، یک فایل پشتیبان <strong>.json</strong> ذخیره کنید تا تمام کارها، بایگانی‌ها و دسته‌بندی‌هایتان محفوظ بماند.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button class="btn btn-primary" id="exportBackupBtn">💾 دانلود فایل پشتیبان (.json)</button>
+          <button class="btn" id="importBackupBtn">📂 خواندن فایل پشتیبان (.json)</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none" />
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "smart_idea_manager_v1";
+    const STORAGE_KEY = "smart_idea_manager_v2";
 
     const defaultCategories = [
       { id: "research", name: "پژوهشی", icon: "🔬", color: "#4f46e5" },
@@ -582,8 +735,9 @@
       }
     };
 
-    let activeTab = "all"; // "all" | category.id | "archive"
-    let draft = null; // { title, categoryId, priority, reminderAt, step }
+    let activeTab = "all";
+    let pendingDraft = null;
+    let pendingAiProposals = [];
 
     function loadState() {
       try {
@@ -606,68 +760,40 @@
     function applyAppearance() {
       document.body.classList.toggle("dark", !!state.settings.dark);
       document.body.setAttribute("data-theme", state.settings.theme || "indigo");
-      document.getElementById("darkModeBtn").textContent = state.settings.dark ? "☀️ حالت روز" : "🌙 حالت شب";
-      document.querySelectorAll(".dot").forEach(d => {
-        d.classList.toggle("active", d.dataset.themeColor === state.settings.theme);
+      document.getElementById("toggleDarkBtn").textContent = state.settings.dark ? "☀️ بازگشت به حالت روز" : "🌙 فعال کردن حالت شب";
+      document.querySelectorAll(".theme-choice").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.themeVal === state.settings.theme);
       });
+      document.getElementById("aiStatusHint").textContent = state.settings.geminiKey
+        ? "کلید AI تنظیم شده است"
+        : "برای استفاده از تحلیل AI، کلید را در تنظیمات وارد کنید";
     }
 
-    function addBotMessage(text, chips = []) {
-      const box = document.getElementById("chatBox");
-      const el = document.createElement("div");
-      el.className = "msg bot";
-      el.textContent = text;
-      box.appendChild(el);
-      box.scrollTop = box.scrollHeight;
-      renderQuickChips(chips);
-    }
-
-    function addUserMessage(text) {
-      const box = document.getElementById("chatBox");
-      const el = document.createElement("div");
-      el.className = "msg user";
-      el.textContent = text;
-      box.appendChild(el);
-      box.scrollTop = box.scrollHeight;
-    }
-
-    function renderQuickChips(chips = []) {
-      const container = document.getElementById("quickChips");
-      container.innerHTML = "";
-      chips.forEach(c => {
-        const btn = document.createElement("button");
-        btn.className = "chip";
-        btn.textContent = c.label;
-        btn.onclick = () => handleInput(c.value);
-        container.appendChild(btn);
-      });
-    }
-
-    function parseRelativeDate(text) {
-      const t = text.trim();
+    function parseRelativeReminder(text) {
+      const t = (text || "").trim();
       const now = new Date();
       now.setSeconds(0, 0);
-      const addDays = (d) => {
-        const dt = new Date(now);
-        dt.setDate(dt.getDate() + d);
-        dt.setHours(9, 0, 0, 0);
-        return dt.toISOString();
+      const makeDate = (days) => {
+        const d = new Date(now);
+        d.setDate(d.getDate() + days);
+        d.setHours(9, 0, 0, 0);
+        return d.toISOString();
       };
       if (/بدون یادآور|ندارد|هیچ/.test(t)) return null;
-      if (/پس‌فردا|پس فردا/.test(t)) return addDays(2);
-      if (/فردا/.test(t)) return addDays(1);
-      if (/۲ روز|دو روز/.test(t)) return addDays(2);
-      if (/۳ روز|سه روز/.test(t)) return addDays(3);
-      if (/۲ هفته|دو هفته/.test(t)) return addDays(14);
-      if (/هفته دیگر|هفته بعد/.test(t)) return addDays(7);
-      if (/ماه آینده|ماه بعد|یک ماه/.test(t)) return addDays(30);
+      if (/پس‌فردا|پس فردا/.test(t)) return makeDate(2);
+      if (/فردا/.test(t)) return makeDate(1);
+      if (/۲ روز|دو روز/.test(t)) return makeDate(2);
+      if (/۳ روز|سه روز/.test(t)) return makeDate(3);
+      if (/۲ هفته|دو هفته/.test(t)) return makeDate(14);
+      if (/هفته دیگر|هفته بعد/.test(t)) return makeDate(7);
+      if (/ماه آینده|ماه بعد|یک ماه/.test(t)) return makeDate(30);
       return undefined;
     }
 
-    function detectCategoryFromText(text) {
-      const lower = text.toLowerCase();
-      for (const cat of state.categories) {
-        if (lower.includes(cat.name.toLowerCase())) return cat.id;
+    function detectCategory(text) {
+      const lower = (text || "").toLowerCase();
+      for (const c of state.categories) {
+        if (lower.includes(c.name.toLowerCase())) return c.id;
       }
       if (/مقاله|پژوهش|تحقیق|فرمول|مدل|فضازمان|کوانتوم/.test(lower)) {
         const r = state.categories.find(c => c.id === "research");
@@ -680,169 +806,135 @@
       return null;
     }
 
-    function detectPriorityFromText(text) {
-      const m = text.match(/(?:اولویت|امتیاز)?\s*([1-5])\s*(?:از\s*5)?/);
+    function detectPriority(text) {
+      const m = (text || "").match(/(?:اولویت|امتیاز)?\s*([1-5])\s*(?:از\s*5)?/);
       if (m) return Number(m[1]);
-      if (/فوری|مهم|واجب/.test(text)) return 5;
+      if (/فوری|مهم|واجب/.test(text || "")) return 5;
       return null;
     }
 
-    function askNextMissingField() {
-      document.getElementById("customDateRow").style.display = "none";
-      if (!draft.categoryId) {
-        draft.step = "category";
-        const chips = state.categories.map(c => ({ label: `${c.icon} ${c.name}`, value: c.name }));
-        addBotMessage("این مورد مربوط به کدام دسته‌بندی است؟", chips);
-        return;
-      }
-      if (!draft.priority) {
-        draft.step = "priority";
-        addBotMessage("اولویت آن از ۱ تا ۵ چقدر است؟", [
-          { label: "۱ (خیلی پایین)", value: "1" },
-          { label: "۲ (پایین)", value: "2" },
-          { label: "۳ (متوسط)", value: "3" },
-          { label: "۴ (بالا)", value: "4" },
-          { label: "۵ (بسیار بالا)", value: "5" }
-        ]);
-        return;
-      }
-      if (draft.reminderAt === undefined) {
-        draft.step = "reminder";
-        addBotMessage("چه زمانی یادآوری شود؟", [
-          { label: "فردا", value: "فردا" },
-          { label: "پس‌فردا", value: "پس‌فردا" },
-          { label: "۲ روز دیگر", value: "۲ روز دیگر" },
-          { label: "۳ روز دیگر", value: "۳ روز دیگر" },
-          { label: "هفته دیگر", value: "هفته دیگر" },
-          { label: "۲ هفته دیگر", value: "۲ هفته دیگر" },
-          { label: "ماه آینده", value: "ماه آینده" },
-          { label: "بدون یادآور", value: "بدون یادآور" },
-          { label: "📅 تاریخ دلخواه", value: "__CUSTOM_DATE__" }
-        ]);
-        return;
-      }
-      finalizeDraft();
-    }
+    function startDirectFlow() {
+      const raw = document.getElementById("ideaTextarea").value.trim();
+      if (!raw) return;
+      pendingAiProposals = [];
+      document.getElementById("aiReviewCard").classList.remove("active");
 
-    function finalizeDraft() {
-      const newItem = {
-        id: "item_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        title: draft.title,
-        categoryId: draft.categoryId,
-        priority: draft.priority || 3,
-        reminderAt: draft.reminderAt || null,
-        notified: false,
-        archived: false,
-        createdAt: new Date().toISOString()
+      pendingDraft = {
+        title: raw,
+        categoryId: detectCategory(raw),
+        priority: detectPriority(raw),
+        reminderAt: parseRelativeReminder(raw),
+        step: null
       };
-      state.items.unshift(newItem);
-      const cat = state.categories.find(c => c.id === newItem.categoryId);
-      saveState();
-      draft = null;
-      document.getElementById("customDateRow").style.display = "none";
-      addBotMessage(
-        `ثبت شد ✅\n• عنوان: ${newItem.title}\n• دسته: ${cat ? cat.icon + " " + cat.name : "-"}\n• اولویت: ${newItem.priority} از ۵\n• یادآور: ${newItem.reminderAt ? formatDateFa(newItem.reminderAt) : "ندارد"}`,
-        []
-      );
+      advanceDirectFlow();
     }
 
-    async function handleInput(rawText) {
-      const text = (rawText || "").trim();
-      if (!text) return;
-      addUserMessage(text);
+    function advanceDirectFlow() {
+      const box = document.getElementById("promptBox");
+      const textEl = document.getElementById("promptText");
+      const chipsEl = document.getElementById("promptChips");
+      const customWrap = document.getElementById("customDateWrap");
 
-      if (text === "__CUSTOM_DATE__") {
-        document.getElementById("customDateRow").style.display = "flex";
-        addBotMessage("تاریخ و ساعت دقیق را از تقویم انتخاب کنید و دکمه «تأیید زمان» را بزنید.", []);
+      customWrap.style.display = "none";
+      chipsEl.innerHTML = "";
+
+      if (!pendingDraft.categoryId) {
+        pendingDraft.step = "category";
+        box.classList.add("active");
+        textEl.textContent = "دسته‌بندی این مورد را انتخاب کنید:";
+        state.categories.forEach(cat => {
+          const b = document.createElement("button");
+          b.className = "chip";
+          b.textContent = `${cat.icon} ${cat.name}`;
+          b.onclick = () => {
+            pendingDraft.categoryId = cat.id;
+            advanceDirectFlow();
+          };
+          chipsEl.appendChild(b);
+        });
         return;
       }
 
-      if (!draft) {
-        // Optional Gemini extraction if key exists and text looks multi-part or rich
-        if (state.settings.geminiKey && text.length > 25) {
-          const extracted = await tryGeminiExtract(text);
-          if (extracted && Array.isArray(extracted.items) && extracted.items.length > 0) {
-            let addedCount = 0;
-            for (const it of extracted.items) {
-              if (!it.title) continue;
-              const matchedCat = state.categories.find(c =>
-                c.name === it.category || c.id === it.category
-              ) || state.categories[0];
-              state.items.unshift({
-                id: "item_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-                title: String(it.title).trim(),
-                categoryId: matchedCat.id,
-                priority: Math.min(5, Math.max(1, Number(it.priority) || 3)),
-                reminderAt: it.reminderAt || null,
-                notified: false,
-                archived: false,
-                createdAt: new Date().toISOString()
-              });
-              addedCount++;
-            }
-            if (addedCount > 0) {
-              saveState();
-              addBotMessage(`هوش مصنوعی ${addedCount} مورد را استخراج و در فهرست ثبت کرد.`, []);
-              return;
-            }
-          }
-        }
+      if (!pendingDraft.priority) {
+        pendingDraft.step = "priority";
+        box.classList.add("active");
+        textEl.textContent = "اولویت آن از ۱ تا ۵ چقدر است؟";
+        [1, 2, 3, 4, 5].forEach(p => {
+          const b = document.createElement("button");
+          b.className = "chip";
+          b.textContent = `اولویت ${p}`;
+          b.onclick = () => {
+            pendingDraft.priority = p;
+            advanceDirectFlow();
+          };
+          chipsEl.appendChild(b);
+        });
+        return;
+      }
 
-        draft = {
-          title: text,
-          categoryId: detectCategoryFromText(text),
-          priority: detectPriorityFromText(text),
-          reminderAt: parseRelativeDate(text),
-          step: null
+      if (pendingDraft.reminderAt === undefined) {
+        pendingDraft.step = "reminder";
+        box.classList.add("active");
+        textEl.textContent = "زمان یادآوری را انتخاب کنید:";
+        const options = [
+          { label: "فردا", val: "فردا" },
+          { label: "پس‌فردا", val: "پس‌فردا" },
+          { label: "۲ روز دیگر", val: "۲ روز دیگر" },
+          { label: "۳ روز دیگر", val: "۳ روز دیگر" },
+          { label: "هفته دیگر", val: "هفته دیگر" },
+          { label: "۲ هفته دیگر", val: "۲ هفته دیگر" },
+          { label: "ماه آینده", val: "ماه آینده" },
+          { label: "بدون یادآور", val: "بدون یادآور" }
+        ];
+        options.forEach(opt => {
+          const b = document.createElement("button");
+          b.className = "chip";
+          b.textContent = opt.label;
+          b.onclick = () => {
+            pendingDraft.reminderAt = parseRelativeReminder(opt.val);
+            advanceDirectFlow();
+          };
+          chipsEl.appendChild(b);
+        });
+        const customBtn = document.createElement("button");
+        customBtn.className = "chip";
+        customBtn.textContent = "📅 تاریخ دلخواه";
+        customBtn.onclick = () => {
+          customWrap.style.display = "flex";
         };
-        askNextMissingField();
+        chipsEl.appendChild(customBtn);
         return;
       }
 
-      if (draft.step === "category") {
-        const found = state.categories.find(c => c.name === text || c.id === text) ||
-          state.categories.find(c => text.includes(c.name));
-        if (!found) {
-          addBotMessage("لطفاً یکی از دسته‌های موجود را انتخاب یا نام دقیق آن را وارد کنید.",
-            state.categories.map(c => ({ label: `${c.icon} ${c.name}`, value: c.name })));
-          return;
-        }
-        draft.categoryId = found.id;
-        askNextMissingField();
-        return;
-      }
-
-      if (draft.step === "priority") {
-        const p = detectPriorityFromText(text);
-        if (!p) {
-          addBotMessage("لطفاً عددی بین ۱ تا ۵ وارد کنید.", [
-            { label: "۱", value: "1" }, { label: "۲", value: "2" },
-            { label: "۳", value: "3" }, { label: "۴", value: "4" }, { label: "۵", value: "5" }
-          ]);
-          return;
-        }
-        draft.priority = p;
-        askNextMissingField();
-        return;
-      }
-
-      if (draft.step === "reminder") {
-        const parsed = parseRelativeDate(text);
-        if (parsed === undefined) {
-          addBotMessage("گزینه زمانی را از دکمه‌ها انتخاب کنید یا «بدون یادآور» بزنید.", []);
-          return;
-        }
-        draft.reminderAt = parsed;
-        askNextMissingField();
-      }
+      commitItem({
+        title: pendingDraft.title,
+        categoryId: pendingDraft.categoryId,
+        priority: pendingDraft.priority || 3,
+        reminderAt: pendingDraft.reminderAt || null
+      });
+      pendingDraft = null;
+      box.classList.remove("active");
+      document.getElementById("ideaTextarea").value = "";
     }
 
-    async function tryGeminiExtract(text) {
+    async function analyzeWithAi() {
+      const raw = document.getElementById("ideaTextarea").value.trim();
+      if (!raw) return;
+      if (!state.settings.geminiKey) {
+        alert("ابتدا کلید Gemini API را از بخش «⚙️ تنظیمات > هوش مصنوعی» وارد کنید.");
+        return;
+      }
+
+      const aiBtn = document.getElementById("analyzeAiBtn");
+      aiBtn.disabled = true;
+      aiBtn.textContent = "⏳ در حال تحلیل...";
+
       try {
         const catNames = state.categories.map(c => c.name).join("، ");
-        const prompt = `متن زیر را تحلیل کن و لیستی از ایده‌ها یا کارها استخراج کن. فقط JSON معتبر برگردان با ساختار:
-{"items":[{"title":"...","category":"یکی از: ${catNames}","priority":1تا5,"reminderAt":null}]}
-متن: ${text}`;
+        const prompt = `متن زیر را بررسی کن و موارد کار یا ایده را استخراج کن. فقط JSON معتبر برگردان:
+{"items":[{"title":"عنوان دقیق","category":"یکی از: ${catNames}","priority":3,"reminderDateTimeLocal":"YYYY-MM-DDTHH:mm یا خالی"}]}
+متن:
+${raw}`;
         const res = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.settings.geminiKey)}`,
           {
@@ -854,13 +946,103 @@
             })
           }
         );
-        if (!res.ok) return null;
         const data = await res.json();
-        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        return rawText ? JSON.parse(rawText) : null;
-      } catch (e) {
-        return null;
+        const jsonStr = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+        const parsed = JSON.parse(jsonStr);
+        const list = Array.isArray(parsed.items) && parsed.items.length ? parsed.items : [{
+          title: raw,
+          category: state.categories[0]?.name || "",
+          priority: 3,
+          reminderDateTimeLocal: ""
+        }];
+
+        pendingAiProposals = list.map(it => {
+          const matchedCat = state.categories.find(c => c.name === it.category || c.id === it.category) || state.categories[0];
+          return {
+            title: String(it.title || raw).trim(),
+            categoryId: matchedCat ? matchedCat.id : "",
+            priority: Math.min(5, Math.max(1, Number(it.priority) || 3)),
+            reminderLocal: it.reminderDateTimeLocal && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(it.reminderDateTimeLocal)
+              ? it.reminderDateTimeLocal.slice(0, 16)
+              : ""
+          };
+        });
+
+        renderAiReviewCard();
+      } catch (err) {
+        alert("خطا در دریافت پاسخ از هوش مصنوعی. کلید API و اتصال اینترنت را بررسی کنید.");
+      } finally {
+        aiBtn.disabled = false;
+        aiBtn.textContent = "✨ تحلیل با AI";
       }
+    }
+
+    function renderAiReviewCard() {
+      const card = document.getElementById("aiReviewCard");
+      const wrap = document.getElementById("aiReviewItems");
+      wrap.innerHTML = "";
+      document.getElementById("promptBox").classList.remove("active");
+
+      pendingAiProposals.forEach((p, idx) => {
+        const row = document.createElement("div");
+        row.className = "review-grid";
+        row.style.padding = "10px";
+        row.style.borderRadius = "10px";
+        row.style.border = "1px solid var(--border)";
+        row.style.background = "var(--surface)";
+
+        const catOpts = state.categories.map(c =>
+          `<option value="${c.id}" ${c.id === p.categoryId ? "selected" : ""}>${c.icon} ${escapeHtml(c.name)}</option>`
+        ).join("");
+
+        const priOpts = [1, 2, 3, 4, 5].map(n =>
+          `<option value="${n}" ${n === p.priority ? "selected" : ""}>اولویت ${n}</option>`
+        ).join("");
+
+        row.innerHTML = `
+          <div class="field-box">
+            <label>عنوان</label>
+            <input type="text" data-ai-idx="${idx}" data-field="title" value="${escapeHtml(p.title)}" />
+          </div>
+          <div class="field-box">
+            <label>دسته‌بندی</label>
+            <select data-ai-idx="${idx}" data-field="categoryId">${catOpts}</select>
+          </div>
+          <div class="field-box">
+            <label>اولویت (۱ تا ۵)</label>
+            <select data-ai-idx="${idx}" data-field="priority">${priOpts}</select>
+          </div>
+          <div class="field-box">
+            <label>زمان یادآور (اختیاری)</label>
+            <input type="datetime-local" data-ai-idx="${idx}" data-field="reminderLocal" value="${p.reminderLocal}" />
+          </div>
+        `;
+        wrap.appendChild(row);
+      });
+
+      wrap.querySelectorAll("[data-ai-idx]").forEach(el => {
+        el.addEventListener("change", () => {
+          const i = Number(el.dataset.aiIdx);
+          const f = el.dataset.field;
+          pendingAiProposals[i][f] = f === "priority" ? Number(el.value) : el.value;
+        });
+      });
+
+      card.classList.add("active");
+    }
+
+    function commitItem({ title, categoryId, priority, reminderAt }) {
+      state.items.unshift({
+        id: "item_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        title,
+        categoryId: categoryId || (state.categories[0] && state.categories[0].id) || "personal",
+        priority: Math.min(5, Math.max(1, Number(priority) || 3)),
+        reminderAt: reminderAt || null,
+        notified: false,
+        archived: false,
+        createdAt: new Date().toISOString()
+      });
+      saveState();
     }
 
     function formatDateFa(iso) {
@@ -895,7 +1077,7 @@
         "BEGIN:VEVENT",
         `DTSTART:${fmt(start)}`,
         `DTEND:${fmt(end)}`,
-        `SUMMARY:${item.title.replace(/\n/g, " ")}`,
+        `SUMMARY:${item.title.replace(/\r?\n/g, " ")}`,
         `DESCRIPTION:Priority ${item.priority}/5`,
         "END:VEVENT",
         "END:VCALENDAR"
@@ -910,35 +1092,32 @@
     }
 
     function renderStats() {
-      const activeItems = state.items.filter(i => !i.archived);
-      const archivedItems = state.items.filter(i => i.archived);
-      const highPri = activeItems.filter(i => Number(i.priority) >= 4).length;
-      const now = Date.now();
-      const dueSoon = activeItems.filter(i => i.reminderAt && new Date(i.reminderAt).getTime() <= now + 86400000).length;
+      const active = state.items.filter(i => !i.archived);
+      const archived = state.items.filter(i => i.archived);
+      const high = active.filter(i => Number(i.priority) >= 4).length;
+      const due = active.filter(i => i.reminderAt && new Date(i.reminderAt).getTime() <= Date.now() + 86400000).length;
 
       document.getElementById("statsGrid").innerHTML = `
-        <div class="stat-card"><div class="label">موارد فعال</div><div class="value">${activeItems.length}</div></div>
-        <div class="stat-card"><div class="label">اولویت بالا (۴ و ۵)</div><div class="value">${highPri}</div></div>
-        <div class="stat-card"><div class="label">یادآور نزدیک / امروز</div><div class="value">${dueSoon}</div></div>
-        <div class="stat-card"><div class="label">بایگانی‌شده</div><div class="value">${archivedItems.length}</div></div>
+        <div class="stat-card"><div class="label">فعال</div><div class="value">${active.length}</div></div>
+        <div class="stat-card"><div class="label">اولویت ۴ و ۵</div><div class="value">${high}</div></div>
+        <div class="stat-card"><div class="label">یادآور نزدیک / امروز</div><div class="value">${due}</div></div>
+        <div class="stat-card"><div class="label">بایگانی</div><div class="value">${archived.length}</div></div>
       `;
     }
 
     function renderTabs() {
       const tabsEl = document.getElementById("categoryTabs");
       tabsEl.innerHTML = "";
-
-      const makeTab = (id, label) => {
+      const addTab = (id, label) => {
         const b = document.createElement("button");
         b.className = "tab" + (activeTab === id ? " active" : "");
         b.textContent = label;
-        b.onclick = () => { activeTab = id; renderItems(); renderTabs(); };
+        b.onclick = () => { activeTab = id; renderTabs(); renderItems(); };
         tabsEl.appendChild(b);
       };
-
-      makeTab("all", "همه فعال‌ها");
-      state.categories.forEach(c => makeTab(c.id, `${c.icon} ${c.name}`));
-      makeTab("archive", "📦 بایگانی");
+      addTab("all", "همه فعال‌ها");
+      state.categories.forEach(c => addTab(c.id, `${c.icon} ${c.name}`));
+      addTab("archive", "📦 بایگانی");
     }
 
     function renderItems() {
@@ -959,8 +1138,7 @@
         if (pFilter !== "all" && Number(item.priority) !== Number(pFilter)) return false;
         if (rFilter === "has_reminder" && !item.reminderAt) return false;
         if (rFilter === "due_soon") {
-          if (!item.reminderAt) return false;
-          if (new Date(item.reminderAt).getTime() > Date.now() + 86400000) return false;
+          if (!item.reminderAt || new Date(item.reminderAt).getTime() > Date.now() + 86400000) return false;
         }
         return true;
       });
@@ -968,17 +1146,16 @@
       filtered.sort((a, b) => {
         if (sortBy === "priority_desc") return Number(b.priority) - Number(a.priority);
         if (sortBy === "reminder_asc") {
-          const ta = a.reminderAt ? new Date(a.reminderAt).getTime() : Infinity;
-          const tb = b.reminderAt ? new Date(b.reminderAt).getTime() : Infinity;
-          return ta - tb;
+          return (a.reminderAt ? new Date(a.reminderAt).getTime() : Infinity) -
+                 (b.reminderAt ? new Date(b.reminderAt).getTime() : Infinity);
         }
         return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
       });
 
-      document.getElementById("activeCountLabel").textContent = `${filtered.length} مورد`;
+      document.getElementById("itemsCountLabel").textContent = `${filtered.length} مورد`;
 
       if (!filtered.length) {
-        listEl.innerHTML = `<div class="empty-state">موردی در این بخش یافت نشد. یک ایده یا کار در دستیار سمت راست ثبت کنید.</div>`;
+        listEl.innerHTML = `<div class="empty-state">موردی در این بخش وجود ندارد. از کادر بالای صفحه یک ایده یا کار جدید ثبت کنید.</div>`;
         return;
       }
 
@@ -989,8 +1166,8 @@
         card.className = "item-card";
         card.innerHTML = `
           <div class="item-top">
-            <span class="badge" style="background:${cat.color}">${cat.icon} ${cat.name}</span>
-            <span class="priority-pill">اولویت ${item.priority} / ۵</span>
+            <span class="badge" style="background:${cat.color}">${cat.icon} ${escapeHtml(cat.name)}</span>
+            <span class="priority-pill">اولویت ${item.priority} از ۵</span>
           </div>
           <div class="item-title">${escapeHtml(item.title)}</div>
           <div class="item-meta">
@@ -1013,22 +1190,20 @@
 
       listEl.querySelectorAll("[data-act]").forEach(btn => {
         btn.onclick = () => {
-          const id = btn.dataset.id;
-          const act = btn.dataset.act;
-          const target = state.items.find(i => i.id === id);
+          const target = state.items.find(i => i.id === btn.dataset.id);
           if (!target) return;
-          if (act === "archive") { target.archived = true; saveState(); }
-          else if (act === "unarchive") { target.archived = false; saveState(); }
-          else if (act === "ics") { downloadIcs(target); }
-          else if (act === "delete") {
-            state.items = state.items.filter(i => i.id !== id);
+          if (btn.dataset.act === "archive") { target.archived = true; saveState(); }
+          else if (btn.dataset.act === "unarchive") { target.archived = false; saveState(); }
+          else if (btn.dataset.act === "ics") { downloadIcs(target); }
+          else if (btn.dataset.act === "delete") {
+            state.items = state.items.filter(i => i.id !== target.id);
             saveState();
           }
         };
       });
     }
 
-    function renderCategoryModalList() {
+    function renderCategoryListInSettings() {
       const container = document.getElementById("catList");
       container.innerHTML = "";
       state.categories.forEach(cat => {
@@ -1050,7 +1225,7 @@
           state.categories = state.categories.filter(c => c.id !== cid);
           if (activeTab === cid) activeTab = "all";
           saveState();
-          renderCategoryModalList();
+          renderCategoryListInSettings();
         };
       });
     }
@@ -1065,50 +1240,58 @@
       renderItems();
     }
 
-    // Reminder checker inside browser session
+    // Reminder checker
     setInterval(() => {
       const now = Date.now();
       let changed = false;
       state.items.forEach(item => {
-        if (!item.archived && item.reminderAt && !item.notified) {
-          if (new Date(item.reminderAt).getTime() <= now) {
-            item.notified = true;
-            changed = true;
-            if ("Notification" in window && Notification.permission === "granted") {
-              new Notification("یادآور کار یا ایده", { body: item.title });
-            }
-            addBotMessage(`🔔 یادآور: «${item.title}» (اولویت ${item.priority} از ۵)`, []);
+        if (!item.archived && item.reminderAt && !item.notified && new Date(item.reminderAt).getTime() <= now) {
+          item.notified = true;
+          changed = true;
+          if ("Notification" in window && Notification.permission === "granted") {
+            new Notification("یادآور سامانه ایده‌ها و کارها", { body: item.title });
           }
         }
       });
       if (changed) saveState();
     }, 30000);
 
-    // Events
-    document.getElementById("sendBtn").onclick = () => {
-      const inp = document.getElementById("chatInput");
-      handleInput(inp.value);
-      inp.value = "";
+    // Composer events
+    document.getElementById("saveDirectBtn").onclick = startDirectFlow;
+    document.getElementById("analyzeAiBtn").onclick = analyzeWithAi;
+    document.getElementById("clearComposerBtn").onclick = () => {
+      document.getElementById("ideaTextarea").value = "";
+      document.getElementById("promptBox").classList.remove("active");
+      document.getElementById("aiReviewCard").classList.remove("active");
+      pendingDraft = null;
+      pendingAiProposals = [];
     };
-    document.getElementById("chatInput").addEventListener("keydown", e => {
-      if (e.key === "Enter") {
-        handleInput(e.target.value);
-        e.target.value = "";
-      }
-    });
 
-    document.getElementById("confirmCustomDateBtn").onclick = () => {
+    document.getElementById("applyCustomDateBtn").onclick = () => {
       const val = document.getElementById("customDateInput").value;
-      if (!val || !draft) return;
-      draft.reminderAt = new Date(val).toISOString();
-      askNextMissingField();
+      if (!val || !pendingDraft) return;
+      pendingDraft.reminderAt = new Date(val).toISOString();
+      advanceDirectFlow();
     };
 
-    document.getElementById("resetChatBtn").onclick = () => {
-      draft = null;
-      document.getElementById("customDateRow").style.display = "none";
-      document.getElementById("chatBox").innerHTML = "";
-      addBotMessage("آماده‌ام! هر ایده، تماس یا کاری به ذهنتان رسید بنویسید تا دسته‌بندی، اولویت و یادآورش را مشخص کنیم.", []);
+    document.getElementById("confirmAiItemsBtn").onclick = () => {
+      pendingAiProposals.forEach(p => {
+        if (!p.title.trim()) return;
+        commitItem({
+          title: p.title.trim(),
+          categoryId: p.categoryId,
+          priority: p.priority,
+          reminderAt: p.reminderLocal ? new Date(p.reminderLocal).toISOString() : null
+        });
+      });
+      pendingAiProposals = [];
+      document.getElementById("aiReviewCard").classList.remove("active");
+      document.getElementById("ideaTextarea").value = "";
+    };
+
+    document.getElementById("cancelAiItemsBtn").onclick = () => {
+      pendingAiProposals = [];
+      document.getElementById("aiReviewCard").classList.remove("active");
     };
 
     // Voice input
@@ -1116,7 +1299,6 @@
     if (SpeechRec) {
       const rec = new SpeechRec();
       rec.lang = "fa-IR";
-      rec.interimResults = false;
       const micBtn = document.getElementById("micBtn");
       micBtn.onclick = () => {
         micBtn.classList.add("recording");
@@ -1124,9 +1306,8 @@
       };
       rec.onresult = (ev) => {
         const transcript = ev.results[0][0].transcript;
-        document.getElementById("chatInput").value = transcript;
-        handleInput(transcript);
-        document.getElementById("chatInput").value = "";
+        const ta = document.getElementById("ideaTextarea");
+        ta.value = ta.value ? (ta.value + " " + transcript) : transcript;
       };
       rec.onend = () => micBtn.classList.remove("recording");
       rec.onerror = () => micBtn.classList.remove("recording");
@@ -1134,31 +1315,36 @@
       document.getElementById("micBtn").style.display = "none";
     }
 
-    // Theme & Dark mode
-    document.getElementById("darkModeBtn").onclick = () => {
+    // Settings modal & internal tabs
+    const settingsModal = document.getElementById("settingsModal");
+    document.getElementById("openSettingsBtn").onclick = () => {
+      document.getElementById("geminiKeyInput").value = state.settings.geminiKey || "";
+      renderCategoryListInSettings();
+      settingsModal.classList.add("open");
+    };
+    document.getElementById("closeSettingsBtn").onclick = () => settingsModal.classList.remove("open");
+
+    document.querySelectorAll(".s-tab").forEach(tab => {
+      tab.onclick = () => {
+        document.querySelectorAll(".s-tab").forEach(t => t.classList.remove("active"));
+        document.querySelectorAll(".s-section").forEach(s => s.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById("sec-" + tab.dataset.sTab).classList.add("active");
+      };
+    });
+
+    document.getElementById("toggleDarkBtn").onclick = () => {
       state.settings.dark = !state.settings.dark;
       applyAppearance();
       saveState();
     };
-    document.querySelectorAll(".dot").forEach(dot => {
-      dot.onclick = () => {
-        state.settings.theme = dot.dataset.themeColor;
+
+    document.querySelectorAll(".theme-choice").forEach(btn => {
+      btn.onclick = () => {
+        state.settings.theme = btn.dataset.themeVal;
         applyAppearance();
         saveState();
       };
-    });
-
-    // Modals
-    document.getElementById("openCatModalBtn").onclick = () => {
-      renderCategoryModalList();
-      document.getElementById("catModal").classList.add("open");
-    };
-    document.getElementById("openAiModalBtn").onclick = () => {
-      document.getElementById("geminiKeyInput").value = state.settings.geminiKey || "";
-      document.getElementById("aiModal").classList.add("open");
-    };
-    document.querySelectorAll("[data-close-modal]").forEach(btn => {
-      btn.onclick = () => document.getElementById(btn.dataset.closeModal).classList.remove("open");
     });
 
     document.getElementById("addCatBtn").onclick = () => {
@@ -1169,22 +1355,24 @@
       state.categories.push({ id: "cat_" + Date.now(), name, icon, color });
       document.getElementById("newCatName").value = "";
       saveState();
-      renderCategoryModalList();
+      renderCategoryListInSettings();
     };
 
     document.getElementById("saveAiKeyBtn").onclick = () => {
       state.settings.geminiKey = document.getElementById("geminiKeyInput").value.trim();
+      applyAppearance();
       saveState();
-      document.getElementById("aiModal").classList.remove("open");
+      alert("کلید AI ذخیره شد.");
     };
+
     document.getElementById("clearAiKeyBtn").onclick = () => {
       state.settings.geminiKey = "";
       document.getElementById("geminiKeyInput").value = "";
+      applyAppearance();
       saveState();
     };
 
-    // Backup & Restore
-    document.getElementById("exportBtn").onclick = () => {
+    document.getElementById("exportBackupBtn").onclick = () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -1194,42 +1382,34 @@
       URL.revokeObjectURL(url);
     };
 
-    document.getElementById("importTriggerBtn").onclick = () => {
-      document.getElementById("importFileInput").click();
-    };
-
+    document.getElementById("importBackupBtn").onclick = () => document.getElementById("importFileInput").click();
     document.getElementById("importFileInput").addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
       try {
         const data = JSON.parse(await file.text());
         if (!Array.isArray(data.items)) { alert("فایل پشتیبان معتبر نیست."); return; }
-        const merge = confirm("آیا می‌خواهید موارد پشتیبان با داده‌های فعلی ادغام شوند؟\n(با زدن «لغو»، داده‌های فعلی با فایل پشتیبان جایگزین می‌شوند)");
+        const merge = confirm("آیا موارد پشتیبان با داده‌های فعلی ادغام شوند؟\n(با زدن «لغو»، داده‌های فعلی جایگزین می‌شوند)");
         if (Array.isArray(data.categories)) {
           data.categories.forEach(c => {
-            if (!state.categories.some(existing => existing.id === c.id || existing.name === c.name)) {
-              state.categories.push(c);
-            }
+            if (!state.categories.some(ex => ex.id === c.id || ex.name === c.name)) state.categories.push(c);
           });
         }
         if (merge) {
-          const existingIds = new Set(state.items.map(i => i.id));
-          data.items.forEach(it => {
-            if (!existingIds.has(it.id)) state.items.push(it);
-          });
+          const ids = new Set(state.items.map(i => i.id));
+          data.items.forEach(it => { if (!ids.has(it.id)) state.items.push(it); });
         } else {
           state.items = data.items;
           if (Array.isArray(data.categories) && data.categories.length) state.categories = data.categories;
         }
         saveState();
         alert("بازیابی با موفقیت انجام شد.");
-      } catch (err) {
+      } catch {
         alert("خطا در خواندن فایل پشتیبان.");
       }
       e.target.value = "";
     });
 
-    // Filters
     ["searchInput", "priorityFilter", "reminderFilter", "sortSelect"].forEach(id => {
       document.getElementById(id).addEventListener("input", renderItems);
       document.getElementById(id).addEventListener("change", renderItems);
@@ -1241,7 +1421,6 @@
 
     loadState();
     renderAll();
-    addBotMessage("سلام! ایده، تماس یا کار خود را بنویسید یا با دکمه 🎙️ بگویید تا دسته‌بندی، اولویت (۱ تا ۵) و یادآورش را مشخص کنیم.", []);
   </script>
 </body>
 </html>
