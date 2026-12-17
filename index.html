@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ایده‌ها و کارها</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#5b5bf0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ایده‌ها">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f7fb;--sf:#fff;--sf2:#f1f3f9;--tx:#161a2b;--mu:#7b8199;--bd:#e7e9f2;--ac:#5b5bf0;--acs:rgba(91,91,240,.12);--dg:#e5484d;--ok:#2fa56a;--sh:0 6px 24px -10px rgba(20,25,60,.18)}
@@ -139,6 +146,10 @@ dialog h3{margin-bottom:14px}
     <div class="f"><input type="text" id="gcid" placeholder="Client ID (…apps.googleusercontent.com)" dir="ltr"></div>
     <label class="li" style="cursor:pointer"><span>ثبت خودکار یادآورها در تقویم</span><input type="checkbox" id="gcal"></label>
   </div>
+  <div class="sec"><h4>نصب به‌عنوان برنامه</h4>
+    <div class="hint">اندروید/کروم: دکمه زیر (یا منوی مرورگر ← Install app). آیفون: در Safari گزینه Share ← Add to Home Screen. در آیفون نسخه نصب‌شده داده‌های جدا از Safari دارد؛ با «پشتیبان‌گیری» منتقل کنید.</div>
+    <div class="acts" style="margin-top:0"><button id="pwaBtn" style="display:none">📲 نصب برنامه</button></div>
+  </div>
   <div class="sec"><h4>پشتیبان‌گیری</h4>
     <div class="acts" style="margin-top:0"><button id="exp">دانلود .json</button><button id="imp">بازیابی</button></div>
     <input type="file" id="file" accept=".json" hidden>
@@ -148,7 +159,7 @@ dialog h3{margin-bottom:14px}
 
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const KEY="idea_app_v3", OLD="smart_idea_manager_v2", MODEL="gemini-2.5-flash";
+const KEY="idea_app_v3", OLD="smart_idea_manager_v2", MODEL="gemini-3.8-flash",DRAFT_KEY="idea_draft_v1";
 const $=s=>document.querySelector(s);
 const DEF_CATS=[
   {id:"research",name:"پژوهشی",icon:"🔬",color:"#5b5bf0"},
@@ -178,7 +189,7 @@ function load(){
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("ذخیره‌سازی ممکن نشد")}}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const cat=id=>S.cats.find(c=>c.id===id)||S.cats[0]||{name:"—",icon:"📌",color:"#888"};
-function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+let toastT;function toast(m,ms=2200){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),ms)}
 const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
 const fmt=(iso,withTime=true)=>new Intl.DateTimeFormat("fa-IR-u-ca-persian",withTime?{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}:{weekday:"long",month:"long",day:"numeric"}).format(new Date(iso));
 
@@ -296,6 +307,31 @@ $("#mic").onclick=()=>{
 };
 
 /* ---------- تحلیل با Gemini ---------- */
+const GBASE="https://generativelanguage.googleapis.com/v1beta/models";
+async function gReq(url,opt){
+  const r=await fetch(url,{...opt,headers:{"Content-Type":"application/json","x-goog-api-key":S.key}});
+  if(!r.ok){let m="";try{m=(await r.json()).error.message}catch{}const e=new Error(m||"HTTP "+r.status);e.status=r.status;throw e}
+  return r.json();
+}
+// اگر نام مدل منسوخ/نامعتبر باشد، فهرست مدل‌های مجاز کلید شما را می‌گیرد و جدیدترین flash را انتخاب می‌کند
+async function pickModel(){
+  const j=await gReq(GBASE+"?pageSize=200");
+  const names=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent"))
+    .map(m=>m.name.replace("models/","")).filter(n=>/^gemini-[\d.]+-flash(-lite)?$/.test(n));
+  const v=n=>parseFloat(n.match(/gemini-([\d.]+)/)[1])-(/lite/.test(n)?.01:0);
+  names.sort((a,b)=>v(b)-v(a));
+  if(!names.length)throw new Error("هیچ مدل مناسبی برای این کلید پیدا نشد");
+  return names[0];
+}
+async function gemini(prompt){
+  const body=JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:"application/json"}});
+  const call=m=>gReq(`${GBASE}/${m}:generateContent`,{method:"POST",body});
+  try{return await call(S.model||MODEL)}
+  catch(e){
+    if(e.status!==404&&!(e.status===400&&/model/i.test(e.message)))throw e;
+    S.model=await pickModel();save();return await call(S.model);
+  }
+}
 $("#ai").onclick=async()=>{
   const t=$("#q").value.trim();
   if(!t)return toast("ابتدا متنی بنویسید");
@@ -309,19 +345,25 @@ $("#ai").onclick=async()=>{
 rem را فقط وقتی پر کن که متن واقعاً زمان یا نیاز به یادآوری دارد؛ برای ایده‌های عادی خالی بگذار و زمان حدس نزن.
 متن: """${t}"""`;
   try{
-    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,{
-      method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":S.key},
-      body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:"application/json"}})});
-    if(!r.ok)throw new Error(r.status);
-    const j=await r.json();
-    const arr=JSON.parse(j.candidates[0].content.parts[0].text);
+    const j=await gemini(prompt);
+    const raw=((j.candidates&&j.candidates[0]&&j.candidates[0].content.parts)||[]).map(p=>p.text||"").join("").replace(/```json|```/g,"").trim();
+    if(!raw)throw new Error("پاسخ خالی از Gemini");
+    const arr=JSON.parse(raw);
     aiDraft=(Array.isArray(arr)?arr:[arr]).map(x=>({text:String(x.text||"").trim(),cat:S.cats.some(c=>c.id===x.cat)?x.cat:S.cats[0].id,
       pri:Math.min(5,Math.max(1,+x.pri||3)),rem:/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(x.rem||"")?x.rem.slice(0,16):""})).filter(x=>x.text);
     if(!aiDraft.length)throw new Error("empty");
     $("#aiList").innerHTML=aiDraft.map((x,k)=>`<label class="li" style="cursor:pointer"><input type="checkbox" checked data-k="${k}"><span style="flex:1"></span><span class="tg">${cat(x.cat).icon} ${fa(x.pri)}${x.rem?" ⏰ "+fmt(x.rem):""}</span></label>`).join("");
     document.querySelectorAll("#aiList .li").forEach((el,k)=>el.children[1].textContent=aiDraft[k].text);
     $("#dAi").showModal();
-  }catch(e){toast("تحلیل ناموفق بود؛ کلید و اینترنت را بررسی کنید")}
+  }catch(e){
+    console.warn(e);let m=e.message||"";
+    if(e.name==="TypeError")m="اتصال به سرور Gemini برقرار نشد (اینترنت یا فیلترشکن را بررسی کنید)";
+    else if(/location/i.test(m))m="Gemini از موقعیت/IP فعلی شما پشتیبانی نمی‌کند (فیلترشکن لازم است)";
+    else if(e.status===400&&/api key/i.test(m))m="کلید API نامعتبر است";
+    else if(e.status===403)m="کلید اجازه دسترسی ندارد: "+m;
+    else if(e.status===429)m="سهمیه رایگان تمام شده؛ کمی بعد دوباره تلاش کنید";
+    toast("تحلیل ناموفق: "+m.slice(0,160),7000);
+  }
   b.textContent="✨";b.disabled=false;
 };
 $("#aiCancel").onclick=()=>$("#dAi").close();
@@ -358,7 +400,7 @@ $("#cAdd").onclick=()=>{
 };
 $("#exp").onclick=()=>{
   const a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));
+  a.href=URL.createObjectURL(new Blob([JSON.stringify((({key,...r})=>r)(S),null,2)],{type:"application/json"}));
   a.download="ideas-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();
 };
 $("#imp").onclick=()=>$("#file").click();
@@ -391,7 +433,7 @@ setInterval(()=>{
 /* ---------- کمکی‌ها: رشد خودکار کادر، یادآور ---------- */
 let editRm=0;
 function grow(el){el.style.height="auto";el.style.height=Math.min(el.scrollHeight,Math.round(innerHeight*.5))+"px"}
-function setQ(v){const q=$("#q");q.value=v;grow(q)}
+function setQ(v){const q=$("#q");q.value=v;grow(q);saveDraft()}
 function drawRm(){
   document.querySelectorAll("#eRm button").forEach(b=>b.classList.toggle("on",+b.dataset.r===editRm));
   $("#eRemBox").style.display=editRm?"":"none";
@@ -437,10 +479,45 @@ async function calSync(it){
   }catch(e){console.warn(e);toast("ثبت در تقویم گوگل ناموفق بود (تنظیمات را بررسی کنید)")}
 }
 
+/* ---------- ذخیره خودکار پیش‌نویس (با خروج و بازگشت یا بسته‌شدن تب از بین نمی‌رود) ---------- */
+function saveDraft(){
+  try{
+    const d={q:$("#q").value};
+    if($("#dEdit").open)d.edit={id:editId,text:$("#eText").value,cat:$("#eCat").value,pri:editPri,rm:editRm,rem:$("#eRem").value};
+    if(!d.q.trim()&&!d.edit)localStorage.removeItem(DRAFT_KEY);else localStorage.setItem(DRAFT_KEY,JSON.stringify(d));
+  }catch{}
+}
+["input","change","click"].forEach(t=>document.addEventListener(t,saveDraft));
+$("#dEdit").addEventListener("close",saveDraft);
+addEventListener("pagehide",saveDraft);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)saveDraft()});
+function restoreDraft(){
+  try{
+    const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||"null");if(!d)return;
+    if(d.q)setQ(d.q);
+    if(d.edit){
+      const e=d.edit;editId=e.id&&S.items.some(x=>x.id===e.id)?e.id:null;
+      $("#eTitle").textContent=editId?"ویرایش":"کار جدید";
+      $("#eText").value=e.text||"";$("#eRem").value=e.rem||"";editPri=e.pri||3;editRm=e.rm?1:0;
+      $("#eCat").innerHTML=S.cats.map(c=>`<option value="${c.id}">${c.icon} ${c.name}</option>`).join("");
+      $("#eCat").value=S.cats.some(c=>c.id===e.cat)?e.cat:S.cats[0].id;
+      $("#eDel").style.display=editId?"":"none";
+      drawPri();drawRm();$("#dEdit").showModal();grow($("#eText"));
+    }
+  }catch(e){console.warn(e)}
+}
+
 /* ---------- شروع ---------- */
 load();applyTheme();
 $("#today").textContent=fmt(new Date(),false);
-render();
+render();restoreDraft();
+
+/* ---------- PWA ---------- */
+let dip=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();dip=e;$("#pwaBtn").style.display=""});
+$("#pwaBtn").onclick=async()=>{if(!dip)return;dip.prompt();await dip.userChoice;dip=null;$("#pwaBtn").style.display="none"};
+addEventListener("appinstalled",()=>{$("#pwaBtn").style.display="none"});
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
 </body>
 </html>
