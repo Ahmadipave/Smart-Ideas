@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سامانه هوشمند ایده‌ها، کارها و یادآورها</title>
+  <title>ایده‌ها و کارها و یادآورها</title>
   <style>
     :root {
       --bg: #f4f6fb;
@@ -77,11 +77,6 @@
     .brand h1 {
       font-size: 1.18rem;
       font-weight: 800;
-    }
-
-    .brand p {
-      font-size: 0.84rem;
-      color: var(--muted);
     }
 
     .btn {
@@ -183,8 +178,7 @@
       gap: 10px;
     }
 
-    .composer-left,
-    .composer-right {
+    .composer-left {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -527,27 +521,13 @@
       border: 1px solid var(--border);
       background: var(--surface-2);
     }
-
-    .empty-state {
-      text-align: center;
-      padding: 32px 16px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .status-note {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 6px;
-    }
   </style>
 </head>
 <body data-theme="indigo">
   <div class="container">
     <header>
       <div class="brand">
-        <h1>🧠 سامانه هوشمند ایده‌ها، کارها و یادآورها</h1>
-        <p>ثبت سریع، تحلیل اختیاری با هوش مصنوعی، اولویت ۱ تا ۵ و یادآورهای دقیق</p>
+        <h1>ایده‌ها و کارها و یادآورها</h1>
       </div>
       <button class="btn" id="openSettingsBtn">⚙️ تنظیمات</button>
     </header>
@@ -555,7 +535,7 @@
     <!-- بالا: کادر بزرگ نوشتن ایده/کار -->
     <section class="panel">
       <div class="panel-header">
-        <span class="panel-title">✍️ ثبت ایده، تماس یا کار جدید</span>
+        <span class="panel-title">ثبت ایده، تماس یا کار جدید</span>
         <button class="btn" id="clearComposerBtn" style="padding:5px 10px;font-size:0.78rem;">پاک کردن</button>
       </div>
 
@@ -571,12 +551,9 @@
           <button class="btn btn-ai" id="analyzeAiBtn">✨ تحلیل با AI</button>
           <button class="btn mic-btn" id="micBtn" title="ورودی صوتی فارسی">🎙️ صحبت کردن</button>
         </div>
-        <div class="composer-right">
-          <span class="status-note" id="aiStatusHint"></span>
-        </div>
       </div>
 
-      <!-- مرحله پرسش جزئیات (وقتی ثبت مستقیم زده می‌شود) -->
+      <!-- مرحله پرسش جزئیات (ذخیره خودکار در حافظه تا ثبت یا لغو) -->
       <div class="prompt-box" id="promptBox">
         <div class="prompt-text" id="promptText"></div>
         <div class="chips-row" id="promptChips"></div>
@@ -588,7 +565,7 @@
 
       <!-- کارت تایید پس از پاسخ هوش مصنوعی -->
       <div class="review-card" id="aiReviewCard">
-        <div style="font-weight:800;font-size:0.92rem;">🤖 پیشنهاد هوش مصنوعی — لطفاً پیش از ثبت، موارد زیر را تایید یا اصلاح کنید:</div>
+        <div style="font-weight:800;font-size:0.92rem;">پیشنهاد هوش مصنوعی — لطفاً پیش از ثبت، موارد زیر را تایید یا اصلاح کنید:</div>
         <div id="aiReviewItems" style="display:flex;flex-direction:column;gap:10px;"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn btn-success" id="confirmAiItemsBtn">✓ تایید و ثبت در لیست</button>
@@ -600,7 +577,7 @@
     <!-- پایین: آمار، فیلترها و لیست موارد ذخیره شده -->
     <section class="panel">
       <div class="panel-header">
-        <span class="panel-title">📋 فهرست کارها و ایده‌های ذخیره شده</span>
+        <span class="panel-title">فهرست کارها و ایده‌های ذخیره شده</span>
         <span id="itemsCountLabel" style="font-size:0.84rem;color:var(--muted);"></span>
       </div>
 
@@ -689,7 +666,7 @@
       <!-- تب هوش مصنوعی -->
       <div class="s-section" id="sec-ai">
         <p style="font-size:0.85rem;color:var(--muted);margin-bottom:12px;">
-          با وارد کردن کلید رایگان Gemini API، وقتی دکمه <strong>«✨ تحلیل با AI»</strong> را بزنید، متن شما برای استخراج عنوان، دسته‌بندی، اولویت (۱ تا ۵) و زمان پیشنهادی یادآور تحلیل می‌شود و پیش از ذخیره، برای تایید به شما نمایش داده خواهد شد.
+          با وارد کردن کلید رایگان Gemini API، وقتی دکمه <strong>«✨ تحلیل با AI»</strong> را بزنید، متن شما بر اساس لحن و معنا تحلیل شده، کارهای متفاوت از هم تفکیک می‌شوند و برای هر کدام عنوان کوتاه/متوسط، دسته‌بندی، اولویت و زمان یادآور پیشنهاد می‌شود.
         </p>
         <div class="form-group">
           <label>کلید Gemini API</label>
@@ -717,12 +694,13 @@
 
   <script>
     const STORAGE_KEY = "smart_idea_manager_v2";
+    const DRAFT_KEY = "smart_idea_manager_draft_v1";
 
     const defaultCategories = [
       { id: "research", name: "پژوهشی", icon: "🔬", color: "#4f46e5" },
       { id: "student",  name: "دانشجویی", icon: "🎓", color: "#0284c7" },
       { id: "work",     name: "کاری", icon: "💼", color: "#059669" },
-      { id: "personal", name: "شخصی", icon: "🌿", color: "#d97706" }
+      { id: "personal", name: "شخصی", icon: "👤", color: "#d97706" }
     ];
 
     let state = {
@@ -739,12 +717,52 @@
     let pendingDraft = null;
     let pendingAiProposals = [];
 
+    function saveDraftState() {
+      try {
+        const draftPayload = {
+          text: document.getElementById("ideaTextarea").value,
+          pendingDraft,
+          pendingAiProposals
+        };
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(draftPayload));
+      } catch (e) {}
+    }
+
+    function clearDraftState() {
+      pendingDraft = null;
+      pendingAiProposals = [];
+      try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+    }
+
+    function loadDraftState() {
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (typeof d.text === "string") {
+          document.getElementById("ideaTextarea").value = d.text;
+        }
+        if (Array.isArray(d.pendingAiProposals) && d.pendingAiProposals.length) {
+          pendingAiProposals = d.pendingAiProposals;
+          renderAiReviewCard();
+        } else if (d.pendingDraft) {
+          pendingDraft = d.pendingDraft;
+          advanceDirectFlow();
+        }
+      } catch (e) {}
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed.categories) && parsed.categories.length) state.categories = parsed.categories;
+          if (Array.isArray(parsed.categories) && parsed.categories.length) {
+            state.categories = parsed.categories.map(c => {
+              if (c.id === "personal" && c.icon === "🌿") return { ...c, icon: "👤" };
+              return c;
+            });
+          }
           if (Array.isArray(parsed.items)) state.items = parsed.items;
           if (parsed.settings) state.settings = { ...state.settings, ...parsed.settings };
         }
@@ -764,9 +782,6 @@
       document.querySelectorAll(".theme-choice").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.themeVal === state.settings.theme);
       });
-      document.getElementById("aiStatusHint").textContent = state.settings.geminiKey
-        ? "کلید AI تنظیم شده است"
-        : "برای استفاده از تحلیل AI، کلید را در تنظیمات وارد کنید";
     }
 
     function parseRelativeReminder(text) {
@@ -826,6 +841,7 @@
         reminderAt: parseRelativeReminder(raw),
         step: null
       };
+      saveDraftState();
       advanceDirectFlow();
     }
 
@@ -840,6 +856,7 @@
 
       if (!pendingDraft.categoryId) {
         pendingDraft.step = "category";
+        saveDraftState();
         box.classList.add("active");
         textEl.textContent = "دسته‌بندی این مورد را انتخاب کنید:";
         state.categories.forEach(cat => {
@@ -848,6 +865,7 @@
           b.textContent = `${cat.icon} ${cat.name}`;
           b.onclick = () => {
             pendingDraft.categoryId = cat.id;
+            saveDraftState();
             advanceDirectFlow();
           };
           chipsEl.appendChild(b);
@@ -857,6 +875,7 @@
 
       if (!pendingDraft.priority) {
         pendingDraft.step = "priority";
+        saveDraftState();
         box.classList.add("active");
         textEl.textContent = "اولویت آن از ۱ تا ۵ چقدر است؟";
         [1, 2, 3, 4, 5].forEach(p => {
@@ -865,6 +884,7 @@
           b.textContent = `اولویت ${p}`;
           b.onclick = () => {
             pendingDraft.priority = p;
+            saveDraftState();
             advanceDirectFlow();
           };
           chipsEl.appendChild(b);
@@ -874,6 +894,7 @@
 
       if (pendingDraft.reminderAt === undefined) {
         pendingDraft.step = "reminder";
+        saveDraftState();
         box.classList.add("active");
         textEl.textContent = "زمان یادآوری را انتخاب کنید:";
         const options = [
@@ -892,6 +913,7 @@
           b.textContent = opt.label;
           b.onclick = () => {
             pendingDraft.reminderAt = parseRelativeReminder(opt.val);
+            saveDraftState();
             advanceDirectFlow();
           };
           chipsEl.appendChild(b);
@@ -912,7 +934,7 @@
         priority: pendingDraft.priority || 3,
         reminderAt: pendingDraft.reminderAt || null
       });
-      pendingDraft = null;
+      clearDraftState();
       box.classList.remove("active");
       document.getElementById("ideaTextarea").value = "";
     }
@@ -931,10 +953,32 @@
 
       try {
         const catNames = state.categories.map(c => c.name).join("، ");
-        const prompt = `متن زیر را بررسی کن و موارد کار یا ایده را استخراج کن. فقط JSON معتبر برگردان:
-{"items":[{"title":"عنوان دقیق","category":"یکی از: ${catNames}","priority":3,"reminderDateTimeLocal":"YYYY-MM-DDTHH:mm یا خالی"}]}
-متن:
+        const nowStr = new Date().toLocaleString("fa-IR", {
+          weekday: "long",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+        const nowIsoLocal = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+
+        const prompt = `تو یک دستیار دقیق مدیریت کار و ایده هستی.
+زمان دقیق اکنون (مرجع محاسبه روزها و تاریخ‌ها): ${nowStr} (${nowIsoLocal})
+
+متن زیر را بر اساس واژه‌ها، لحن، معنا و ارتباط زمانی/منطقی جملات با دقت تحلیل کن و موارد زیر را انجام بده:
+1. تفکیک کارهای مجزا: اگر در متن بیش از یک کار، ایده، تماس یا وظیفه وجود دارد (حتی اگر به‌صورت علت و معلول، پیش‌نیاز، «چون باید...»، «قبلش...»، «بعدش...» یا در روزهای مختلف آمده‌اند)، هر کدام را یک آیتم کاملاً مستقل در آرایه items قرار بده.
+2. عنوان کوتاه یا متوسط: برای هر آیتم، یک عنوان گویا، کوتاه یا متوسط (۳ تا ۱۰ کلمه) بنویس که اصل کار را دقیق بیان کند. کل متن خام را در یک آیتم کپی نکن.
+3. تشخیص واقعی دسته‌بندی: از میان این گزینه‌ها دقیقاً مرتبط‌ترین دسته‌بندی را برای هر آیتم انتخاب کن: ${catNames}
+4. تشخیص واقعی اولویت: بر اساس لحن، فوریت، اهمیت، و وابستگی زمانی (مثلاً کار پیش‌نیاز یا دارای ضرب‌الاجل نزدیک)، عددی بین 1 تا 5 تعیین کن (5 بسیار مهم/فوری، 1 خیلی کم‌اهمیت). از عدد پیش‌فرض تکراری برای همه استفاده نکن.
+5. تاریخ و ساعت یادآور: اگر در متن به زمان یا روز مشخصی (مثل فردا، شنبه، یکشنبه، هفته بعد) برای آن کار اشاره شده، آن را با توجه به زمان اکنون به فرمت دقیق YYYY-MM-DDTHH:mm تبدیل کن (اگر ساعت ذکر نشده ساعت 09:00 بگذار). اگر زمانی ذکر نشده رشته خالی "" بگذار.
+
+فقط JSON معتبر برگردان و هیچ توضیح اضافه ننویس:
+{"items":[{"title":"...","category":"...","priority":4,"reminderDateTimeLocal":""}]}
+
+متن کاربر:
 ${raw}`;
+
         const res = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.settings.geminiKey)}`,
           {
@@ -942,7 +986,7 @@ ${raw}`;
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               contents: [{ parts: [{ text: prompt }] }],
-              generationConfig: { responseMimeType: "application/json" }
+              generationConfig: { responseMimeType: "application/json", temperature: 0.2 }
             })
           }
         );
@@ -950,14 +994,19 @@ ${raw}`;
         const jsonStr = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
         const parsed = JSON.parse(jsonStr);
         const list = Array.isArray(parsed.items) && parsed.items.length ? parsed.items : [{
-          title: raw,
+          title: raw.slice(0, 80),
           category: state.categories[0]?.name || "",
           priority: 3,
           reminderDateTimeLocal: ""
         }];
 
         pendingAiProposals = list.map(it => {
-          const matchedCat = state.categories.find(c => c.name === it.category || c.id === it.category) || state.categories[0];
+          const catRaw = String(it.category || "").trim();
+          const matchedCat =
+            state.categories.find(c => c.name === catRaw || c.id === catRaw) ||
+            state.categories.find(c => catRaw && (c.name.includes(catRaw) || catRaw.includes(c.name))) ||
+            state.categories[0];
+
           return {
             title: String(it.title || raw).trim(),
             categoryId: matchedCat ? matchedCat.id : "",
@@ -968,6 +1017,8 @@ ${raw}`;
           };
         });
 
+        pendingDraft = null;
+        saveDraftState();
         renderAiReviewCard();
       } catch (err) {
         alert("خطا در دریافت پاسخ از هوش مصنوعی. کلید API و اتصال اینترنت را بررسی کنید.");
@@ -1021,11 +1072,14 @@ ${raw}`;
       });
 
       wrap.querySelectorAll("[data-ai-idx]").forEach(el => {
-        el.addEventListener("change", () => {
+        const onUpdate = () => {
           const i = Number(el.dataset.aiIdx);
           const f = el.dataset.field;
           pendingAiProposals[i][f] = f === "priority" ? Number(el.value) : el.value;
-        });
+          saveDraftState();
+        };
+        el.addEventListener("change", onUpdate);
+        el.addEventListener("input", onUpdate);
       });
 
       card.classList.add("active");
@@ -1155,7 +1209,7 @@ ${raw}`;
       document.getElementById("itemsCountLabel").textContent = `${filtered.length} مورد`;
 
       if (!filtered.length) {
-        listEl.innerHTML = `<div class="empty-state">موردی در این بخش وجود ندارد. از کادر بالای صفحه یک ایده یا کار جدید ثبت کنید.</div>`;
+        listEl.innerHTML = "";
         return;
       }
 
@@ -1249,28 +1303,35 @@ ${raw}`;
           item.notified = true;
           changed = true;
           if ("Notification" in window && Notification.permission === "granted") {
-            new Notification("یادآور سامانه ایده‌ها و کارها", { body: item.title });
+            new Notification("یادآور ایده‌ها و کارها", { body: item.title });
           }
         }
       });
       if (changed) saveState();
     }, 30000);
 
-    // Composer events
+    // Composer events + persistent draft saving
+    document.getElementById("ideaTextarea").addEventListener("input", () => {
+      if (pendingDraft) {
+        pendingDraft.title = document.getElementById("ideaTextarea").value.trim();
+      }
+      saveDraftState();
+    });
+
     document.getElementById("saveDirectBtn").onclick = startDirectFlow;
     document.getElementById("analyzeAiBtn").onclick = analyzeWithAi;
     document.getElementById("clearComposerBtn").onclick = () => {
       document.getElementById("ideaTextarea").value = "";
       document.getElementById("promptBox").classList.remove("active");
       document.getElementById("aiReviewCard").classList.remove("active");
-      pendingDraft = null;
-      pendingAiProposals = [];
+      clearDraftState();
     };
 
     document.getElementById("applyCustomDateBtn").onclick = () => {
       const val = document.getElementById("customDateInput").value;
       if (!val || !pendingDraft) return;
       pendingDraft.reminderAt = new Date(val).toISOString();
+      saveDraftState();
       advanceDirectFlow();
     };
 
@@ -1284,17 +1345,17 @@ ${raw}`;
           reminderAt: p.reminderLocal ? new Date(p.reminderLocal).toISOString() : null
         });
       });
-      pendingAiProposals = [];
+      clearDraftState();
       document.getElementById("aiReviewCard").classList.remove("active");
       document.getElementById("ideaTextarea").value = "";
     };
 
     document.getElementById("cancelAiItemsBtn").onclick = () => {
-      pendingAiProposals = [];
+      clearDraftState();
       document.getElementById("aiReviewCard").classList.remove("active");
     };
 
-// Voice input (manual toggle + 10s silence timeout + continuous speech)
+    // Voice input (manual toggle + 10s silence timeout + continuous speech)
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SpeechRec) {
       const rec = new SpeechRec();
@@ -1333,9 +1394,7 @@ ${raw}`;
         clearSilenceTimer();
         isRecording = false;
         micBtn.classList.remove("recording");
-        try {
-          rec.stop();
-        } catch (e) {}
+        try { rec.stop(); } catch (e) {}
       };
 
       micBtn.onclick = () => {
@@ -1360,13 +1419,8 @@ ${raw}`;
         resetSilenceTimer();
       };
 
-      rec.onspeechstart = () => {
-        if (isRecording) resetSilenceTimer();
-      };
-
-      rec.onsoundstart = () => {
-        if (isRecording) resetSilenceTimer();
-      };
+      rec.onspeechstart = () => { if (isRecording) resetSilenceTimer(); };
+      rec.onsoundstart = () => { if (isRecording) resetSilenceTimer(); };
 
       rec.onresult = (ev) => {
         resetSilenceTimer();
@@ -1388,11 +1442,10 @@ ${raw}`;
         }
 
         ta.value = (baseText + finalTranscript + interimTranscript).trimStart();
+        saveDraftState();
       };
 
       rec.onend = () => {
-        // Some browsers close a continuous session automatically even without 10s silence;
-        // restart unless user clicked stop or 10s silence timeout fired.
         if (isRecording && !manualStop) {
           try {
             rec.start();
@@ -1403,6 +1456,7 @@ ${raw}`;
         isRecording = false;
         micBtn.classList.remove("recording");
         ta.value = ta.value.trim();
+        saveDraftState();
       };
 
       rec.onerror = (ev) => {
@@ -1523,6 +1577,7 @@ ${raw}`;
     }
 
     loadState();
+    loadDraftState();
     renderAll();
   </script>
 </body>
