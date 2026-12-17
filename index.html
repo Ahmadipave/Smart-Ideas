@@ -20,8 +20,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .top h1{font-size:1.35rem;font-weight:800}
 .top small{display:block;color:var(--mu);font-size:.8rem;font-weight:400}
 .ib{width:40px;height:40px;border-radius:12px;border:0;background:var(--sf);box-shadow:var(--sh);font-size:1.1rem;cursor:pointer}
-.add{display:flex;gap:8px;background:var(--sf);padding:8px;border-radius:18px;box-shadow:var(--sh);margin-bottom:12px}
-.add input{flex:1;border:0;background:transparent;padding:8px 10px;font-size:1rem;outline:0;min-width:0}
+.add{background:var(--sf);padding:10px;border-radius:18px;box-shadow:var(--sh);margin-bottom:12px}
+.add textarea{display:block;width:100%;border:0;background:transparent;padding:6px 8px;font-size:1rem;outline:0;resize:none;overflow-y:auto;line-height:1.8;min-height:44px}
+.add .bar{display:flex;gap:8px;margin-top:6px}
+.add .bar .pb{flex:1;height:40px}.add .sb{height:40px;width:44px}
 .pb{border:0;border-radius:12px;background:var(--ac);color:#fff;padding:0 16px;font-weight:700;cursor:pointer}
 .sb{border:0;border-radius:12px;background:var(--sf2);width:40px;cursor:pointer}
 .sb.rec{background:var(--dg);animation:p 1s infinite}
@@ -70,10 +72,12 @@ dialog h3{margin-bottom:14px}
   </div>
 
   <div class="add">
-    <input id="q" placeholder="ایده یا کار جدید… (Enter)" autocomplete="off">
-    <button class="sb" id="mic" title="گفتن با صدا">🎙️</button>
-    <button class="sb" id="ai" title="تحلیل با هوش مصنوعی">✨</button>
-    <button class="pb" id="addBtn">افزودن</button>
+    <textarea id="q" rows="1" placeholder="ایده یا کار جدید را بنویسید یا بگویید…"></textarea>
+    <div class="bar">
+      <button class="sb" id="mic" title="گفتن با صدا">🎙️</button>
+      <button class="sb" id="ai" title="تحلیل با هوش مصنوعی">✨</button>
+      <button class="pb" id="addBtn">افزودن</button>
+    </div>
   </div>
 
   <div class="row" id="chips"></div>
@@ -90,7 +94,11 @@ dialog h3{margin-bottom:14px}
   <div class="f"><label>متن</label><textarea id="eText"></textarea></div>
   <div class="f"><label>دسته‌بندی</label><select id="eCat"></select></div>
   <div class="f"><label>اولویت</label><div class="pri" id="ePri"></div></div>
-  <div class="f"><label>یادآور</label><input type="datetime-local" id="eRem"></div>
+  <div class="f"><label>یادآور</label>
+    <div class="pri" id="eRm"><button data-r="0">یادآور نمی‌خواهد</button><button data-r="1">یادآور بگذار</button></div>
+    <div id="eRemBox" style="margin-top:8px"><input type="datetime-local" id="eRem">
+      <button class="chip" id="eGcal" style="margin-top:8px;box-shadow:none;background:var(--sf2)">📅 باز کردن در تقویم گوگل</button></div>
+  </div>
   <div class="acts">
     <button class="dn" id="eDel">حذف</button>
     <button id="eCancel">بستن</button>
@@ -126,6 +134,11 @@ dialog h3{margin-bottom:14px}
     <div class="hint">کلید فقط در مرورگر شما ذخیره می‌شود. آن را داخل کد یا گیت‌هاب نگذارید.</div>
     <div class="f"><input type="password" id="key" placeholder="AIza…"></div>
   </div>
+  <div class="sec"><h4>تقویم گوگل</h4>
+    <div class="hint">برای ثبت خودکار یادآورها در تقویم: در Google Cloud Console یک پروژه بسازید، Google Calendar API را فعال کنید، یک OAuth Client ID از نوع Web بسازید و آدرس سایتتان (مثلاً https://نام‌کاربری.github.io) را در Authorized JavaScript origins بگذارید.</div>
+    <div class="f"><input type="text" id="gcid" placeholder="Client ID (…apps.googleusercontent.com)" dir="ltr"></div>
+    <label class="li" style="cursor:pointer"><span>ثبت خودکار یادآورها در تقویم</span><input type="checkbox" id="gcal"></label>
+  </div>
   <div class="sec"><h4>پشتیبان‌گیری</h4>
     <div class="acts" style="margin-top:0"><button id="exp">دانلود .json</button><button id="imp">بازیابی</button></div>
     <input type="file" id="file" accept=".json" hidden>
@@ -133,6 +146,7 @@ dialog h3{margin-bottom:14px}
   <div class="acts"><button class="pr" id="sClose">تمام</button></div>
 </dialog>
 
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 const KEY="idea_app_v3", OLD="smart_idea_manager_v2", MODEL="gemini-2.5-flash";
 const $=s=>document.querySelector(s);
@@ -208,32 +222,35 @@ function render(){
 function quickAdd(){
   const t=$("#q").value.trim();if(!t)return;
   S.items.unshift({id:uid(),text:t,cat:filter!=="all"&&cat(filter).id===filter?filter:S.cats[0].id,pri:3,rem:"",done:false,created:Date.now()});
-  $("#q").value="";save();render();toast("ثبت شد ✓");
+  micStop();setQ("");save();render();toast("ثبت شد ✓");
 }
 $("#addBtn").onclick=quickAdd;
-$("#q").addEventListener("keydown",e=>{if(e.key==="Enter")quickAdd()});
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))quickAdd()});
+$("#q").addEventListener("input",()=>grow($("#q")));
+$("#eText").addEventListener("input",()=>grow($("#eText")));
 
 /* ---------- ویرایش ---------- */
 function drawPri(){$("#ePri").innerHTML=[1,2,3,4,5].map(n=>`<button data-p="${n}" class="${n===editPri?"on":""}">${fa(n)}</button>`).join("")}
 function openEdit(id){
   editId=id;const i=S.items.find(x=>x.id===id)||{text:$("#q").value,cat:S.cats[0].id,pri:3,rem:""};
   $("#eTitle").textContent=id?"ویرایش":"کار جدید";
-  $("#eText").value=i.text;$("#eRem").value=i.rem||"";editPri=i.pri;
+  $("#eText").value=i.text;$("#eRem").value=i.rem||"";editPri=i.pri;editRm=i.rem?1:0;
   $("#eCat").innerHTML=S.cats.map(c=>`<option value="${c.id}">${c.icon} ${c.name}</option>`).join("");
   $("#eCat").value=i.cat;$("#eDel").style.display=id?"":"none";
-  drawPri();$("#dEdit").showModal();
+  drawPri();drawRm();$("#dEdit").showModal();grow($("#eText"));
 }
-$("#fab").onclick=()=>{openEdit(null);$("#q").value=""};
+$("#fab").onclick=()=>{openEdit(null);setQ("")};
 $("#ePri").onclick=e=>{const b=e.target.closest("[data-p]");if(b){editPri=+b.dataset.p;drawPri()}};
 $("#eCancel").onclick=()=>$("#dEdit").close();
-$("#eDel").onclick=()=>{S.items=S.items.filter(x=>x.id!==editId);save();render();$("#dEdit").close()};
+$("#eDel").onclick=()=>{const it=S.items.find(x=>x.id===editId);S.items=S.items.filter(x=>x.id!==editId);save();render();$("#dEdit").close();if(it){it.rem="";calSync(it)}};
 $("#eSave").onclick=()=>{
   const t=$("#eText").value.trim();if(!t)return toast("متن خالی است");
-  const o={text:t,cat:$("#eCat").value,pri:editPri,rem:$("#eRem").value};
-  if(editId)Object.assign(S.items.find(x=>x.id===editId),o);
-  else S.items.unshift({id:uid(),done:false,created:Date.now(),...o});
+  if(editRm&&!$("#eRem").value)return toast("زمان یادآور را انتخاب کنید");
+  const o={text:t,cat:$("#eCat").value,pri:editPri,rem:editRm?$("#eRem").value:""};
+  let it=S.items.find(x=>x.id===editId);
+  if(it)Object.assign(it,o);else{it={id:uid(),done:false,created:Date.now(),...o};S.items.unshift(it)}
   if(o.rem)askNotify();
-  save();render();$("#dEdit").close();
+  save();render();$("#dEdit").close();calSync(it);
 };
 $("#list").onclick=e=>{
   const card=e.target.closest(".card");if(!card)return;
@@ -243,17 +260,37 @@ $("#list").onclick=e=>{
 $("#chips").onclick=e=>{const b=e.target.closest("[data-k]");if(b){filter=b.dataset.k;render()}};
 $("#search").oninput=render;
 
-/* ---------- ورودی صوتی ---------- */
-let rec=null;
+/* ---------- ورودی صوتی (بدون قطع تا وقتی خودتان بزنید یا ۱۰ ثانیه سکوت) ---------- */
+let rec=null,micOn=false,micBase="",lastAct=0,silenceT=null;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const joinTxt=(a,b)=>(a&&b)?a+" "+b:(a||b);
+function micStop(){
+  micOn=false;clearInterval(silenceT);
+  if(rec){try{rec.stop()}catch{}}
+  $("#mic").classList.remove("rec");
+}
+function startRec(){
+  rec=new SR();rec.lang="fa-IR";rec.continuous=true;rec.interimResults=true;
+  rec.onresult=e=>{
+    lastAct=Date.now();let t="";
+    for(let k=0;k<e.results.length;k++)t+=e.results[k][0].transcript;
+    setQ(joinTxt(micBase,t.trim()));
+  };
+  rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){micStop();toast("دسترسی میکروفون داده نشده")}};
+  rec.onend=()=>{ // مرورگر خودش قطع کرد؛ اگر کاربر نخواسته، دوباره وصل شو
+    if(!micOn)return;
+    micBase=$("#q").value.trim();
+    setTimeout(()=>{if(micOn){try{startRec()}catch{micStop()}}},150);
+  };
+  rec.start();
+}
 $("#mic").onclick=()=>{
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR)return toast("مرورگر شما از تشخیص گفتار پشتیبانی نمی‌کند");
-  if(rec){rec.stop();return}
-  rec=new SR();rec.lang="fa-IR";rec.interimResults=false;
-  rec.onresult=e=>{$("#q").value=($("#q").value+" "+e.results[0][0].transcript).trim()};
-  rec.onend=()=>{rec=null;$("#mic").classList.remove("rec")};
-  rec.onerror=()=>toast("تشخیص گفتار انجام نشد");
-  $("#mic").classList.add("rec");rec.start();
+  if(micOn){micStop();return}
+  micOn=true;micBase=$("#q").value.trim();lastAct=Date.now();
+  $("#mic").classList.add("rec");
+  silenceT=setInterval(()=>{if(Date.now()-lastAct>10000){micStop();toast("به‌دلیل ۱۰ ثانیه سکوت قطع شد")}},1000);
+  startRec();
 };
 
 /* ---------- تحلیل با Gemini ---------- */
@@ -267,7 +304,7 @@ $("#ai").onclick=async()=>{
 دسته‌های مجاز: ${S.cats.map(c=>c.id+"="+c.name).join("، ")}
 اکنون: ${now.toISOString()} (منطقه زمانی کاربر: ${Intl.DateTimeFormat().resolvedOptions().timeZone})
 فقط یک آرایه JSON برگردان با آیتم‌هایی به شکل {"text":"عنوان کوتاه فارسی","cat":"شناسه دسته","pri":عدد 1 تا 5,"rem":"YYYY-MM-DDTHH:mm به وقت محلی یا رشته خالی"}.
-اگر زمانی ذکر نشده rem را خالی بگذار و حدس نزن.
+rem را فقط وقتی پر کن که متن واقعاً زمان یا نیاز به یادآوری دارد؛ برای ایده‌های عادی خالی بگذار و زمان حدس نزن.
 متن: """${t}"""`;
   try{
     const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,{
@@ -287,11 +324,13 @@ $("#ai").onclick=async()=>{
 };
 $("#aiCancel").onclick=()=>$("#dAi").close();
 $("#aiOk").onclick=()=>{
+  const made=[];
   document.querySelectorAll("#aiList input:checked").forEach(c=>{
-    const x=aiDraft[+c.dataset.k];S.items.unshift({id:uid(),done:false,created:Date.now(),...x});
+    const it={id:uid(),done:false,created:Date.now(),...aiDraft[+c.dataset.k]};S.items.unshift(it);made.push(it);
   });
-  if(aiDraft.some(x=>x.rem))askNotify();
-  $("#q").value="";save();render();$("#dAi").close();toast("ثبت شد ✓");
+  if(made.some(x=>x.rem))askNotify();
+  micStop();setQ("");save();render();$("#dAi").close();toast("ثبت شد ✓");
+  (async()=>{for(const it of made)if(it.rem)await calSync(it)})();
 };
 
 /* ---------- تنظیمات ---------- */
@@ -299,8 +338,8 @@ const THEMES={indigo:"#5b5bf0",emerald:"#10a37f",rose:"#e8456b",amber:"#e08a00",
 $("#sw").innerHTML=Object.entries(THEMES).map(([k,v])=>`<span data-v="${k}" style="background:${v}"></span>`).join("");
 $("#sw").onclick=e=>{const s=e.target.closest("span");if(s){S.theme=s.dataset.v;save();applyTheme()}};
 $("#dark").onclick=()=>{S.dark=!S.dark;save();applyTheme()};
-$("#setBtn").onclick=()=>{drawCats();$("#key").value=S.key;$("#dSet").showModal()};
-$("#sClose").onclick=()=>{S.key=$("#key").value.trim();save();$("#dSet").close()};
+$("#setBtn").onclick=()=>{drawCats();$("#key").value=S.key;$("#gcid").value=S.gcid||"";$("#gcal").checked=!!S.gcal;$("#dSet").showModal()};
+$("#sClose").onclick=()=>{S.key=$("#key").value.trim();S.gcid=$("#gcid").value.trim();S.gcal=$("#gcal").checked&&!!S.gcid;save();$("#dSet").close()};
 function drawCats(){
   $("#catL").innerHTML=S.cats.map(c=>`<div class="li"><span>${c.icon} ${c.name}</span>${S.cats.length>1?`<button data-d="${c.id}">حذف</button>`:""}</div>`).join("");
 }
@@ -346,6 +385,55 @@ setInterval(()=>{
   });
   render();
 },30000);
+
+/* ---------- کمکی‌ها: رشد خودکار کادر، یادآور ---------- */
+let editRm=0;
+function grow(el){el.style.height="auto";el.style.height=Math.min(el.scrollHeight,Math.round(innerHeight*.5))+"px"}
+function setQ(v){const q=$("#q");q.value=v;grow(q)}
+function drawRm(){
+  document.querySelectorAll("#eRm button").forEach(b=>b.classList.toggle("on",+b.dataset.r===editRm));
+  $("#eRemBox").style.display=editRm?"":"none";
+}
+$("#eRm").onclick=e=>{const b=e.target.closest("[data-r]");if(b){editRm=+b.dataset.r;drawRm()}};
+const localISO=d=>{const p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:00`};
+$("#eGcal").onclick=()=>{
+  const v=$("#eRem").value;if(!v)return toast("ابتدا زمان را انتخاب کنید");
+  const st=new Date(v),en=new Date(+st+18e5),z=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,"");
+  const txt=$("#eText").value.trim();
+  open("https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(txt.split("\n")[0].slice(0,100))+"&details="+encodeURIComponent(txt)+"&dates="+z(st)+"/"+z(en),"_blank");
+};
+
+/* ---------- تقویم گوگل (Google Calendar API + Google Identity Services) ---------- */
+const GAPI="https://www.googleapis.com/calendar/v3/calendars/primary/events";
+let gTok=null,gExp=0;
+function gToken(){
+  return new Promise((res,rej)=>{
+    if(gTok&&Date.now()<gExp-60000)return res(gTok);
+    if(!window.google||!google.accounts)return rej(new Error("gsi"));
+    google.accounts.oauth2.initTokenClient({
+      client_id:S.gcid,scope:"https://www.googleapis.com/auth/calendar.events",
+      callback:r=>{if(r.error)return rej(new Error(r.error));gTok=r.access_token;gExp=Date.now()+r.expires_in*1000;res(gTok)},
+      error_callback:e=>rej(new Error(e.type||"auth"))
+    }).requestAccessToken({prompt:""});
+  });
+}
+async function calSync(it){
+  if(!S.gcid||!S.gcal)return;
+  if(!it.rem&&!it.evId)return;
+  try{
+    const h={Authorization:"Bearer "+await gToken(),"Content-Type":"application/json"};
+    if(!it.rem){await fetch(GAPI+"/"+it.evId,{method:"DELETE",headers:h});it.evId="";save();return}
+    const tz=Intl.DateTimeFormat().resolvedOptions().timeZone,st=new Date(it.rem);
+    const body=JSON.stringify({
+      summary:it.text.split("\n")[0].slice(0,100),description:it.text,
+      start:{dateTime:localISO(st),timeZone:tz},end:{dateTime:localISO(new Date(+st+18e5)),timeZone:tz},
+      reminders:{useDefault:false,overrides:[{method:"popup",minutes:0},{method:"popup",minutes:30}]}});
+    let r=it.evId?await fetch(GAPI+"/"+it.evId,{method:"PATCH",headers:h,body}):null;
+    if(!r||!r.ok)r=await fetch(GAPI,{method:"POST",headers:h,body});
+    const j=await r.json();if(!r.ok)throw new Error(j.error&&j.error.message);
+    it.evId=j.id;save();toast("در تقویم گوگل ثبت شد 📅");
+  }catch(e){console.warn(e);toast("ثبت در تقویم گوگل ناموفق بود (تنظیمات را بررسی کنید)")}
+}
 
 /* ---------- شروع ---------- */
 load();applyTheme();
