@@ -949,7 +949,6 @@
         );
         if (partial) return partial.id;
       }
-      // اگر مدل نام دسته‌ای نامتطابق داد، بر اساس متن عنوان بسنج، نه اینکه کورکورانه به اولی (پژوهشی) بچسبد
       const combined = `${clean} ${titleText || ""}`;
       if (/پژوهش|مقاله|تحقیق|فرمول|مدل|فضازمان|کوانتوم|نظریه|مطالعه/.test(combined)) {
         const r = state.categories.find(c => c.id === "research");
@@ -1023,7 +1022,7 @@
 ${raw}`;
 
         const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`,
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
