@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f7fb;--sf:#fff;--sf2:#f1f3f9;--tx:#161a2b;--mu:#7b8199;--bd:#e7e9f2;--ac:#5b5bf0;--acs:rgba(91,91,240,.12);--dg:#e5484d;--ok:#2fa56a;--sh:0 6px 24px -10px rgba(20,25,60,.18)}
-body.dark{--bg:#0e1120;--sf:#171b2e;--sf2:#1f243a;--tx:#f2f4ff;--mu:#939ab8;--bd:#2a3050;--sh:0 6px 24px -10px #0008}
+body.dark{--bg:#0e1120;--sf:#171b2e;--sf2:#1f243a;--tx:#f2f4ff;--mu:#939ab8;--bd:#2a3050;--sh:0 6px 24px -10px #0008;color-scheme:dark}
 body[data-t=emerald]{--ac:#10a37f;--acs:rgba(16,163,127,.14)}
 body[data-t=rose]{--ac:#e8456b;--acs:rgba(232,69,107,.14)}
 body[data-t=amber]{--ac:#e08a00;--acs:rgba(224,138,0,.15)}
@@ -39,7 +39,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .row::-webkit-scrollbar{display:none}
 .chip{flex:none;border:0;background:var(--sf);padding:7px 14px;border-radius:999px;font-size:.85rem;font-weight:600;color:var(--mu);cursor:pointer;box-shadow:var(--sh)}
 .chip.on{background:var(--ac);color:#fff}
-.search{width:100%;border:0;background:var(--sf2);border-radius:12px;padding:10px 14px;margin-bottom:12px;outline:0;font-size:.9rem}
+.search{width:100%;border:0;background:var(--sf2);border-radius:12px;padding:10px 14px;margin-bottom:12px;outline:0;font-size:1rem}
 .card{display:flex;gap:12px;align-items:flex-start;background:var(--sf);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:var(--sh);cursor:pointer;border-right:4px solid var(--c,var(--ac))}
 .card.done{opacity:.5}.card.done .tt{text-decoration:line-through}
 .ck{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--bd);background:none;cursor:pointer;margin-top:2px;color:#fff;font-size:.8rem}
@@ -51,7 +51,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tg.od{background:rgba(229,72,77,.13);color:var(--dg);font-weight:700}
 .empty{text-align:center;color:var(--mu);padding:48px 0}
 .fab{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:20px;border:0;border-radius:16px;background:var(--ac);color:#fff;padding:13px 18px;font-weight:700;box-shadow:0 10px 24px -8px var(--ac);cursor:pointer}
-dialog{border:0;border-radius:22px 22px 0 0;background:var(--sf);color:var(--tx);width:100%;max-width:640px;margin:auto auto 0;padding:20px;max-height:88vh;box-shadow:0 -10px 40px #0004}
+dialog{border:0;border-radius:22px 22px 0 0;background:var(--sf);color:var(--tx);width:100%;max-width:640px;margin:auto auto 0;padding:20px;max-height:88vh;max-height:88dvh;box-shadow:0 -10px 40px #0004}
 dialog::backdrop{background:#0007}
 dialog h3{margin-bottom:14px}
 .f{margin-bottom:12px}.f label{display:block;font-size:.8rem;color:var(--mu);margin-bottom:4px}
@@ -67,7 +67,9 @@ dialog h3{margin-bottom:14px}
 .li button{border:0;background:none;color:var(--dg);cursor:pointer}
 .sec{margin-bottom:20px}.sec h4{margin-bottom:8px;font-size:.95rem}
 .hint{font-size:.78rem;color:var(--mu);margin-bottom:8px}
-.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:9px 18px;border-radius:999px;font-size:.85rem;z-index:9;opacity:0;pointer-events:none;transition:.25s}
+.bkbox{border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px}
+.bkbox h5{margin-bottom:6px;font-size:.9rem}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:9px 18px;border-radius:999px;font-size:.85rem;z-index:9;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}
 .toast.show{opacity:1}
 .bkbar{display:none;align-items:center;justify-content:space-between;gap:8px;background:var(--acs);color:var(--ac);padding:10px 14px;border-radius:14px;margin-bottom:12px;font-size:.85rem;font-weight:600}
 .bkbar button{border:0;border-radius:10px;background:var(--ac);color:#fff;padding:6px 12px;font-weight:700;cursor:pointer;flex:none}
@@ -107,7 +109,11 @@ dialog h3{margin-bottom:14px}
   <div class="f"><label>یادآور</label>
     <div class="pri" id="eRm"><button data-r="0">یادآور نمی‌خواهد</button><button data-r="1">یادآور بگذار</button></div>
     <div id="eRemBox" style="margin-top:8px"><input type="datetime-local" id="eRem">
-      <button class="chip" id="eGcal" style="margin-top:8px;box-shadow:none;background:var(--sf2)">📅 باز کردن در تقویم گوگل</button></div>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+        <button class="chip" id="eIcs" style="box-shadow:none;background:var(--sf2)">📅 فایل تقویم (.ics)</button>
+        <button class="chip" id="eGcal" style="box-shadow:none;background:var(--sf2)">🌐 تقویم گوگل (وب)</button>
+      </div>
+    </div>
   </div>
   <div class="acts">
     <button class="dn" id="eDel">حذف</button>
@@ -141,63 +147,105 @@ dialog h3{margin-bottom:14px}
     </div>
   </div>
   <div class="sec"><h4>هوش مصنوعی (Gemini)</h4>
-    <div class="hint">کلید فقط در مرورگر شما ذخیره می‌شود. آن را داخل کد یا گیت‌هاب نگذارید.</div>
+    <div class="hint">کلید فقط در مرورگر شما ذخیره می‌شود و در فایل پشتیبان نمی‌آید. آن را داخل کد یا گیت‌هاب نگذارید.</div>
     <div class="f"><input type="password" id="key" placeholder="AIza…"></div>
   </div>
-  <div class="sec"><h4>تقویم گوگل</h4>
-    <div class="hint">برای ثبت خودکار یادآورها در تقویم: در Google Cloud Console یک پروژه بسازید، Google Calendar API را فعال کنید، یک OAuth Client ID از نوع Web بسازید و آدرس سایتتان (مثلاً https://نام‌کاربری.github.io) را در Authorized JavaScript origins بگذارید.</div>
-    <div class="f"><input type="text" id="gcid" placeholder="Client ID (…apps.googleusercontent.com)" dir="ltr"></div>
-    <label class="li" style="cursor:pointer"><span>ثبت خودکار یادآورها در تقویم</span><input type="checkbox" id="gcal"></label>
+  <div class="sec"><h4>اتصال به گوگل (درایو و تقویم)</h4>
+    <div class="hint">این روش به Google Cloud Console و Client ID نیاز ندارد. فایل <b dir="ltr">backup-script.gs</b> را در script.google.com بسازید، مراحل داخل آن را انجام دهید و آدرس Web app (پایان‌یافته با <span dir="ltr">/exec</span>) و رمزی که در اسکریپت گذاشته‌اید را اینجا بنویسید.</div>
+    <div class="f"><input type="text" id="gas" dir="ltr" placeholder="https://script.google.com/macros/s/…/exec"></div>
+    <div class="f"><input type="password" id="gsec" dir="ltr" placeholder="رمز (SECRET)"></div>
+    <label class="li" style="cursor:pointer"><span>ثبت خودکار یادآورها در تقویم گوگل</span><input type="checkbox" id="gcal"></label>
+    <div class="acts" style="margin-top:8px;flex-wrap:wrap"><button id="gasTest">تست اتصال</button><button id="calAll">همگام‌سازی همه یادآورها</button></div>
   </div>
   <div class="sec"><h4>نصب به‌عنوان برنامه</h4>
     <div class="hint">اندروید/کروم: دکمه زیر (یا منوی مرورگر ← Install app). آیفون: در Safari گزینه Share ← Add to Home Screen. در آیفون نسخه نصب‌شده داده‌های جدا از Safari دارد؛ با «پشتیبان‌گیری» منتقل کنید.</div>
     <div class="acts" style="margin-top:0"><button id="pwaBtn" style="display:none">📲 نصب برنامه</button></div>
   </div>
   <div class="sec"><h4>پشتیبان‌گیری</h4>
-    <div class="hint" id="bkStatus"></div>
-    <div class="acts" style="margin-top:0;flex-wrap:wrap"><button id="pickDir">📁 انتخاب پوشه</button><button id="bkNow">پشتیبان‌گیری الان</button><button id="imp">بازیابی از فایل</button></div>
+    <div class="f"><label>پشتیبان خودکار هنگام خروج از برنامه</label>
+      <select id="bkDest">
+        <option value="both">حافظه دستگاه و درایو</option>
+        <option value="device">فقط حافظه دستگاه</option>
+        <option value="drive">فقط گوگل درایو</option>
+        <option value="off">خاموش (فقط نسخه‌های داخل برنامه)</option>
+      </select></div>
+    <div class="bkbox"><h5>💾 پشتیبان‌گیری روی حافظه دستگاه</h5>
+      <div class="hint" id="devStatus"></div>
+      <div class="acts" style="margin-top:0;flex-wrap:wrap"><button id="pickDir">📁 انتخاب محل پوشه</button><button id="devNow">ذخیره روی دستگاه</button></div>
+    </div>
+    <div class="bkbox"><h5>☁️ پشتیبان‌گیری روی گوگل درایو</h5>
+      <div class="hint" id="drvStatus"></div>
+      <div class="acts" style="margin-top:0;flex-wrap:wrap"><button id="drvNow">پشتیبان‌گیری روی درایو</button><button id="drvGet">بازیابی از درایو</button></div>
+    </div>
+    <div class="acts" style="margin-top:0"><button id="imp">بازیابی از فایل</button></div>
     <input type="file" id="file" accept=".json" hidden>
-    <h4 style="margin:14px 0 6px;font-size:.85rem">۵ نسخه اخیر داخل برنامه</h4>
+    <h4 style="margin:14px 0 6px;font-size:.85rem">نسخه‌های اخیر داخل برنامه</h4>
+    <div class="hint">حداکثر ۵ نسخه، هرکدام حالت پایانی یک بازه حداقل ۶ ساعته (و یک نسخه خودکار قبل از هر بازیابی).</div>
     <div id="ringL"></div>
   </div>
   <div class="acts"><button class="pr" id="sClose">تمام</button></div>
 </dialog>
 
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
-const KEY="idea_app_v3", OLD="smart_idea_manager_v2", MODEL="gemini-3.5-flash",DRAFT_KEY="idea_draft_v1";
+const KEY="idea_app_v3", OLD="smart_idea_manager_v2", MODEL="gemini-3.5-flash", DRAFT_KEY="idea_draft_v1";
+const BK_DIR="ideas-backup", BK_FILE="ideas-backup.json", RING_GAP=6*36e5;
 const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+const fmt=(iso,withTime=true)=>{try{return new Intl.DateTimeFormat("fa-IR-u-ca-persian",withTime?{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}:{weekday:"long",month:"long",day:"numeric"}).format(new Date(iso))}catch{return "—"}};
+const norm=s=>String(s).toLowerCase().replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/[\u064B-\u065F\u0640]/g,"");
+const localISO=d=>{const p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:00`};
+const icsZ=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,"");
 const DEF_CATS=[
   {id:"research",name:"پژوهشی",icon:"🔬",color:"#5b5bf0"},
   {id:"student",name:"دانشجویی",icon:"🎓",color:"#10a37f"},
   {id:"teach",name:"تدریس",icon:"📚",color:"#e08a00"},
   {id:"call",name:"تماس",icon:"📞",color:"#1c8fe0"},
   {id:"personal",name:"شخصی",icon:"🏠",color:"#e8456b"}];
-let S={cats:DEF_CATS,items:[],dark:false,theme:"indigo",key:""};
-let filter="all", editId=null, aiDraft=[], editPri=3;
+let S={cats:DEF_CATS.map(c=>({...c})),items:[],dark:false,theme:"indigo",key:"",bkDest:"both",calDel:[]};
+let filter="all", editId=null, aiDraft=[], editPri=3, editRm=0, justSaved=false;
+
+/* ---------- پاک‌سازی داده (جلوگیری از خرابی برنامه با داده نامعتبر) ---------- */
+const HEX=/^#[0-9a-f]{6}$/i, REM_RE=/^\d{4}-\d\d-\d\dT\d\d:\d\d/;
+function normCats(a){
+  const seen=new Set();
+  return (Array.isArray(a)?a:[]).map(c=>(c&&typeof c==="object")?{id:String(c.id||uid()),name:String(c.name||"").trim().slice(0,40),icon:String(c.icon||"📌").slice(0,8),color:HEX.test(c.color)?c.color:"#5b5bf0"}:null)
+    .filter(c=>c&&c.name&&!seen.has(c.id)&&seen.add(c.id));
+}
+function normItems(a){
+  return (Array.isArray(a)?a:[]).map(x=>{
+    if(!x||typeof x!=="object")return null;
+    const text=String(x.text==null?"":x.text).trim();if(!text)return null;
+    const rem=REM_RE.test(x.rem||"")&&!isNaN(new Date(String(x.rem).slice(0,16)))?String(x.rem).slice(0,16):"";
+    return{id:String(x.id||uid()),text,cat:String(x.cat||""),pri:Math.min(5,Math.max(1,Math.round(+x.pri)||3)),rem,done:!!x.done,created:+x.created||Date.now(),evId:x.evId?String(x.evId):"",cs:x.cs?1:0};
+  }).filter(Boolean);
+}
 
 /* ---------- ذخیره‌سازی ---------- */
 function load(){
   try{
-    let r=localStorage.getItem(KEY);
-    if(r){S=Object.assign(S,JSON.parse(r));return}
-    // تلاش برای انتقال داده‌های نسخه قبل (ساختار دقیق آن را ندیده‌ام؛ در صورت ناسازگاری نادیده گرفته می‌شود)
-    let o=JSON.parse(localStorage.getItem(OLD)||"null");
-    if(o){
-      let arr=Array.isArray(o)?o:(o.items||[]);
-      if(Array.isArray(o.categories)&&o.categories.length)S.cats=o.categories;
-      S.items=arr.filter(x=>x&&(x.title||x.text)).map(x=>({
-        id:x.id||uid(),text:x.title||x.text,cat:x.category||x.cat||S.cats[0].id,
-        pri:+x.priority||+x.pri||3,rem:x.reminder||x.rem||"",done:!!(x.done||x.completed),created:x.createdAt||Date.now()}));
+    const r=localStorage.getItem(KEY);
+    if(r){S=Object.assign(S,JSON.parse(r))}
+    else{
+      // انتقال از نسخه قبل (ساختار آن تست نشده؛ در صورت ناسازگاری آیتم‌ها نادیده گرفته می‌شوند). کلید قدیمی پاک نمی‌شود.
+      const o=JSON.parse(localStorage.getItem(OLD)||"null");
+      if(o){
+        const arr=Array.isArray(o)?o:(o.items||[]);
+        if(Array.isArray(o.categories))S.cats=o.categories;
+        S.items=arr.map(x=>x&&{id:x.id,text:x.title||x.text,cat:x.category||x.cat,pri:x.priority||x.pri,rem:x.reminder||x.rem,done:x.done||x.completed,
+          created:(typeof x.createdAt==="number"?x.createdAt:Date.parse(x.createdAt))||undefined});
+      }
     }
   }catch(e){console.warn(e)}
+  S.cats=normCats(S.cats);if(!S.cats.length)S.cats=DEF_CATS.map(c=>({...c}));
+  S.items=normItems(S.items);
+  const ids=new Set(S.cats.map(c=>c.id));S.items.forEach(i=>{if(!ids.has(i.cat))i.cat=S.cats[0].id});
+  if(!Array.isArray(S.calDel))S.calDel=[];
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("ذخیره‌سازی ممکن نشد")}schedBk()}
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const cat=id=>S.cats.find(c=>c.id===id)||S.cats[0]||{name:"—",icon:"📌",color:"#888"};
 let toastT;function toast(m,ms=2200){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),ms)}
-const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
-const fmt=(iso,withTime=true)=>new Intl.DateTimeFormat("fa-IR-u-ca-persian",withTime?{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}:{weekday:"long",month:"long",day:"numeric"}).format(new Date(iso));
 
 /* ---------- رندر ---------- */
 function applyTheme(){
@@ -209,14 +257,14 @@ function applyTheme(){
 function renderChips(){
   const open=S.items.filter(i=>!i.done).length;
   const base=[["all","همه "+fa(open)],["today","امروز"],["done","انجام‌شده"]];
-  $("#chips").innerHTML=[...base.map(([k,n])=>[k,n]),...S.cats.map(c=>[c.id,c.icon+" "+c.name])]
-    .map(([k,n])=>`<button class="chip ${filter===k?"on":""}" data-k="${k}">${n}</button>`).join("");
+  $("#chips").innerHTML=[...base,...S.cats.map(c=>[c.id,esc(c.icon)+" "+esc(c.name)])]
+    .map(([k,n])=>`<button class="chip ${filter===k?"on":""}" data-k="${esc(k)}">${n}</button>`).join("");
 }
 function render(){
   renderChips();
-  const q=$("#search").value.trim(), now=new Date(), eod=new Date(now);eod.setHours(23,59,59,999);
+  const q=norm($("#search").value.trim()), now=new Date(), eod=new Date(now);eod.setHours(23,59,59,999);
   let L=S.items.filter(i=>{
-    if(q&&!i.text.includes(q))return false;
+    if(q&&!norm(i.text).includes(q))return false;
     if(filter==="done")return i.done;
     if(i.done)return false;
     if(filter==="today")return i.rem&&new Date(i.rem)<=eod;
@@ -224,78 +272,107 @@ function render(){
     return true;
   });
   L.sort((a,b)=>(a.done-b.done)||((a.rem&&b.rem)?new Date(a.rem)-new Date(b.rem):a.rem?-1:b.rem?1:0)||(b.pri-a.pri)||(b.created-a.created));
-  $("#list").innerHTML=L.length?"":`<div class="empty">چیزی اینجا نیست 🌿<br>یک ایده بنویسید و Enter بزنید.</div>`;
+  $("#list").innerHTML=L.length?"":`<div class="empty">چیزی اینجا نیست 🌿<br>یک ایده بنویسید و دکمه «افزودن» را بزنید.</div>`;
   L.forEach(i=>{
     const c=cat(i.cat), od=i.rem&&!i.done&&new Date(i.rem)<now;
     const d=document.createElement("div");d.className="card"+(i.done?" done":"");d.style.setProperty("--c",c.color);d.dataset.id=i.id;
     d.innerHTML=`<button class="ck" data-ck="1">${i.done?"✓":""}</button><div class="bd"><div class="tt"></div>
-      <div class="mt"><span class="tg">${c.icon} ${c.name}</span><span class="tg">اولویت ${fa(i.pri)}</span>${i.rem?`<span class="tg ${od?"od":""}">⏰ ${fmt(i.rem)}</span>`:""}</div></div>`;
+      <div class="mt"><span class="tg">${esc(c.icon)} ${esc(c.name)}</span><span class="tg">اولویت ${fa(i.pri)}</span>${i.rem?`<span class="tg ${od?"od":""}">⏰ ${fmt(i.rem)}</span>`:""}</div></div>`;
     d.querySelector(".tt").textContent=i.text;
     $("#list").appendChild(d);
   });
 }
 
+/* ---------- کمکی‌ها ---------- */
+function grow(el){el.style.height="auto";el.style.height=Math.min(el.scrollHeight,Math.round(innerHeight*.5))+"px"}
+function setQ(v){const q=$("#q");q.value=v;grow(q);saveDraft()}
+
 /* ---------- افزودن سریع ---------- */
 function quickAdd(){
   const t=$("#q").value.trim();if(!t)return;
-  S.items.unshift({id:uid(),text:t,cat:filter!=="all"&&cat(filter).id===filter?filter:S.cats[0].id,pri:3,rem:"",done:false,created:Date.now()});
-  micStop();setQ("");save();render();toast("ثبت شد ✓");
+  micStop(true); // کاملاً قطع؛ نتیجه دیرهنگام میکروفون نباید متن را برگرداند
+  S.items.unshift({id:uid(),text:t,cat:filter!=="all"&&cat(filter).id===filter?filter:S.cats[0].id,pri:3,rem:"",done:false,created:Date.now(),evId:"",cs:0});
+  setQ("");save();render();toast("ثبت شد ✓");
 }
 $("#addBtn").onclick=quickAdd;
 $("#q").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))quickAdd()});
-$("#q").addEventListener("input",()=>grow($("#q")));
+$("#q").addEventListener("input",()=>{micEdited=true;grow($("#q"))});
 // سومین شرط توقف میکروفون: لمس کادر متن (آمدن کیبورد)
 $("#q").addEventListener("focus",()=>{if(micOn)micStop()});
 $("#eText").addEventListener("input",()=>grow($("#eText")));
 
 /* ---------- ویرایش ---------- */
 function drawPri(){$("#ePri").innerHTML=[1,2,3,4,5].map(n=>`<button data-p="${n}" class="${n===editPri?"on":""}">${fa(n)}</button>`).join("")}
+const catOpts=()=>S.cats.map(c=>`<option value="${esc(c.id)}">${esc(c.icon)} ${esc(c.name)}</option>`).join("");
 function openEdit(id){
   editId=id;const i=S.items.find(x=>x.id===id)||{text:$("#q").value,cat:S.cats[0].id,pri:3,rem:""};
-  $("#eTitle").textContent=id?"ویرایش":"کار جدید";
+  if(id&&!S.items.some(x=>x.id===id))editId=null;
+  $("#eTitle").textContent=editId?"ویرایش":"کار جدید";
   $("#eText").value=i.text;$("#eRem").value=i.rem||"";editPri=i.pri;editRm=i.rem?1:0;
-  $("#eCat").innerHTML=S.cats.map(c=>`<option value="${c.id}">${c.icon} ${c.name}</option>`).join("");
-  $("#eCat").value=i.cat;$("#eDel").style.display=id?"":"none";
+  $("#eCat").innerHTML=catOpts();
+  $("#eCat").value=i.cat;$("#eDel").style.display=editId?"":"none";
   drawPri();drawRm();$("#dEdit").showModal();grow($("#eText"));
 }
 $("#fab").onclick=()=>{openEdit(null);setQ("")};
 $("#ePri").onclick=e=>{const b=e.target.closest("[data-p]");if(b){editPri=+b.dataset.p;drawPri()}};
 $("#eCancel").onclick=()=>$("#dEdit").close();
-$("#eDel").onclick=()=>{const it=S.items.find(x=>x.id===editId);S.items=S.items.filter(x=>x.id!==editId);save();render();$("#dEdit").close();if(it){it.rem="";calSync(it)}};
+$("#dEdit").addEventListener("close",()=>{
+  // بستن بدون ذخیره (دکمه بستن یا Esc): متن «کار جدید» به کادر سریع برگردد تا از بین نرود
+  if(!editId&&!justSaved){const t=$("#eText").value.trim();if(t&&!$("#q").value.trim())setQ(t)}
+  justSaved=false;saveDraft();
+});
+$("#eDel").onclick=()=>{
+  const it=S.items.find(x=>x.id===editId);
+  S.items=S.items.filter(x=>x.id!==editId);
+  if(it&&it.evId)S.calDel.push(it.evId);
+  justSaved=true;save();render();$("#dEdit").close();calFlush();
+};
 $("#eSave").onclick=()=>{
   const t=$("#eText").value.trim();if(!t)return toast("متن خالی است");
   if(editRm&&!$("#eRem").value)return toast("زمان یادآور را انتخاب کنید");
-  const o={text:t,cat:$("#eCat").value,pri:editPri,rem:editRm?$("#eRem").value:""};
+  const o={text:t,cat:$("#eCat").value,pri:editPri,rem:editRm?$("#eRem").value.slice(0,16):""};
   let it=S.items.find(x=>x.id===editId);
-  if(it)Object.assign(it,o);else{it={id:uid(),done:false,created:Date.now(),...o};S.items.unshift(it)}
+  if(it)Object.assign(it,o);else{it={id:uid(),done:false,created:Date.now(),evId:"",cs:0,...o};S.items.unshift(it)}
+  if(it.rem||it.evId)it.cs=1;
   if(o.rem)askNotify();
-  save();render();$("#dEdit").close();calSync(it);
+  justSaved=true;save();render();$("#dEdit").close();calFlush();
 };
 $("#list").onclick=e=>{
   const card=e.target.closest(".card");if(!card)return;
-  const it=S.items.find(x=>x.id===card.dataset.id);
+  const it=S.items.find(x=>x.id===card.dataset.id);if(!it)return;
   if(e.target.closest("[data-ck]")){it.done=!it.done;save();render()}else openEdit(it.id);
 };
 $("#chips").onclick=e=>{const b=e.target.closest("[data-k]");if(b){filter=b.dataset.k;render()}};
 $("#search").oninput=render;
 
 /* ---------- ورودی صوتی (بدون قطع تا وقتی خودتان بزنید یا ۱۰ ثانیه سکوت) ---------- */
-let rec=null,micOn=false,micBase="",lastAct=0,silenceT=null;
+let rec=null,micOn=false,micBase="",lastAct=0,silenceT=null,micEdited=false,micEnd=0;
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const joinTxt=(a,b)=>(a&&b)?a+" "+b:(a||b);
-function micStop(){
-  micOn=false;clearInterval(silenceT);
-  if(rec){try{rec.stop()}catch{}}
+function micStop(discard){
+  micOn=false;micEnd=Date.now();clearInterval(silenceT);
+  const r=rec;
+  if(r){
+    if(discard){r.onresult=r.onend=r.onerror=null;rec=null;try{r.abort()}catch{}}
+    else{try{r.stop()}catch{}}
+  }
   $("#mic").classList.remove("rec");
 }
 function startRec(){
   rec=new SR();rec.lang="fa-IR";rec.continuous=true;rec.interimResults=true;
   rec.onresult=e=>{
+    // بعد از توقف، فقط نتیجه نهایی دیرهنگام (تا ۲ ثانیه) و فقط اگر کاربر خودش چیزی تایپ نکرده پذیرفته می‌شود
+    if(!micOn&&(micEdited||Date.now()-micEnd>2000))return;
     lastAct=Date.now();let t="";
     for(let k=0;k<e.results.length;k++)t+=e.results[k][0].transcript;
     setQ(joinTxt(micBase,t.trim()));
   };
-  rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){micStop();toast("دسترسی میکروفون داده نشده")}};
+  rec.onerror=e=>{
+    const fatal={"not-allowed":"دسترسی میکروفون داده نشده","service-not-allowed":"دسترسی میکروفون داده نشده",
+      "network":"اتصال سرویس تشخیص گفتار برقرار نشد (اینترنت یا فیلترشکن را بررسی کنید)",
+      "language-not-supported":"زبان فارسی روی این مرورگر برای تشخیص گفتار پشتیبانی نمی‌شود","audio-capture":"میکروفون پیدا نشد"};
+    if(fatal[e.error]){micStop();toast(fatal[e.error],4500)}
+  };
   rec.onend=()=>{ // مرورگر خودش قطع کرد؛ اگر کاربر نخواسته، دوباره وصل شو
     if(!micOn)return;
     micBase=$("#q").value.trim();
@@ -306,10 +383,10 @@ function startRec(){
 $("#mic").onclick=()=>{
   if(!SR)return toast("مرورگر شما از تشخیص گفتار پشتیبانی نمی‌کند");
   if(micOn){micStop();return}
-  micOn=true;micBase=$("#q").value.trim();lastAct=Date.now();
+  micOn=true;micEdited=false;micBase=$("#q").value.trim();lastAct=Date.now();
   $("#mic").classList.add("rec");
   silenceT=setInterval(()=>{if(Date.now()-lastAct>10000){micStop();toast("به‌دلیل ۱۰ ثانیه سکوت قطع شد")}},1000);
-  startRec();
+  try{startRec()}catch{micStop();toast("شروع میکروفون ممکن نشد")}
 };
 
 /* ---------- تحلیل با Gemini ---------- */
@@ -323,9 +400,9 @@ async function gReq(url,opt){
 async function pickModel(){
   const j=await gReq(GBASE+"?pageSize=200");
   const names=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent"))
-    .map(m=>m.name.replace("models/","")).filter(n=>/^gemini-[\d.]+-flash(-lite)?$/.test(n));
-  const v=n=>parseFloat(n.match(/gemini-([\d.]+)/)[1])-(/lite/.test(n)?.01:0);
-  names.sort((a,b)=>v(b)-v(a));
+    .map(m=>m.name.replace("models/","")).filter(n=>/^gemini-[\d.]+-flash(-lite)?(-preview[\w.-]*)?$/.test(n));
+  const v=n=>parseFloat(n.match(/gemini-([\d.]+)/)[1])-(/lite/.test(n)?.01:0)-(/preview/.test(n)?.001:0);
+  names.sort((a,b)=>(v(b)-v(a))||(a<b?1:-1));
   if(!names.length)throw new Error("هیچ مدل مناسبی برای این کلید پیدا نشد");
   return names[0];
 }
@@ -341,12 +418,13 @@ async function gemini(prompt){
 $("#ai").onclick=async()=>{
   const t=$("#q").value.trim();
   if(!t)return toast("ابتدا متنی بنویسید");
-  if(!S.key){toast("ابتدا کلید Gemini را در تنظیمات وارد کنید");return $("#dSet").showModal()}
+  if(!S.key){toast("ابتدا کلید Gemini را در تنظیمات وارد کنید");return openSettings()}
   const b=$("#ai");b.textContent="…";b.disabled=true;
-  const now=new Date();
+  const now=new Date(), tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const nowFa=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{weekday:"long",year:"numeric",month:"long",day:"numeric"}).format(now);
   const prompt=`متن کاربر ممکن است شامل چند کار یا ایده مستقل باشد. آن‌ها را جدا کن.
 دسته‌های مجاز: ${S.cats.map(c=>c.id+"="+c.name).join("، ")}
-اکنون: ${now.toISOString()} (منطقه زمانی کاربر: ${Intl.DateTimeFormat().resolvedOptions().timeZone})
+اکنون به وقت محلی کاربر: ${localISO(now).slice(0,16)} (${nowFa}) — منطقه زمانی: ${tz}. زمان‌های نسبی مثل «فردا» یا «ساعت ۵» را بر اساس همین زمان محلی حساب کن.
 فقط یک آرایه JSON برگردان با آیتم‌هایی به شکل {"text":"عنوان کوتاه فارسی","cat":"شناسه دسته","pri":عدد 1 تا 5,"rem":"YYYY-MM-DDTHH:mm به وقت محلی یا رشته خالی"}.
 rem را فقط وقتی پر کن که متن واقعاً زمان یا نیاز به یادآوری دارد؛ برای ایده‌های عادی خالی بگذار و زمان حدس نزن.
 متن: """${t}"""`;
@@ -355,10 +433,10 @@ rem را فقط وقتی پر کن که متن واقعاً زمان یا نیا
     const raw=((j.candidates&&j.candidates[0]&&j.candidates[0].content.parts)||[]).filter(p=>!p.thought).map(p=>p.text||"").join("").replace(/```json|```/g,"").trim();
     if(!raw)throw new Error("پاسخ خالی از Gemini");
     const arr=JSON.parse(raw);
-    aiDraft=(Array.isArray(arr)?arr:[arr]).map(x=>({text:String(x.text||"").trim(),cat:S.cats.some(c=>c.id===x.cat)?x.cat:S.cats[0].id,
-      pri:Math.min(5,Math.max(1,+x.pri||3)),rem:/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(x.rem||"")?x.rem.slice(0,16):""})).filter(x=>x.text);
+    aiDraft=(Array.isArray(arr)?arr:[arr]).map(x=>({text:String(x&&x.text||"").trim(),cat:S.cats.some(c=>c.id===(x&&x.cat))?x.cat:S.cats[0].id,
+      pri:Math.min(5,Math.max(1,Math.round(+(x&&x.pri))||3)),rem:REM_RE.test((x&&x.rem)||"")&&!isNaN(new Date(x.rem.slice(0,16)))?x.rem.slice(0,16):""})).filter(x=>x.text);
     if(!aiDraft.length)throw new Error("empty");
-    $("#aiList").innerHTML=aiDraft.map((x,k)=>`<label class="li" style="cursor:pointer"><input type="checkbox" checked data-k="${k}"><span style="flex:1"></span><span class="tg">${cat(x.cat).icon} ${fa(x.pri)}${x.rem?" ⏰ "+fmt(x.rem):""}</span></label>`).join("");
+    $("#aiList").innerHTML=aiDraft.map((x,k)=>`<label class="li" style="cursor:pointer"><input type="checkbox" checked data-k="${k}"><span style="flex:1"></span><span class="tg">${esc(cat(x.cat).icon)} ${fa(x.pri)}${x.rem?" ⏰ "+fmt(x.rem):""}</span></label>`).join("");
     document.querySelectorAll("#aiList .li").forEach((el,k)=>el.children[1].textContent=aiDraft[k].text);
     $("#dAi").showModal();
   }catch(e){
@@ -374,13 +452,14 @@ rem را فقط وقتی پر کن که متن واقعاً زمان یا نیا
 };
 $("#aiCancel").onclick=()=>$("#dAi").close();
 $("#aiOk").onclick=()=>{
-  const made=[];
+  let any=false;
   document.querySelectorAll("#aiList input:checked").forEach(c=>{
-    const it={id:uid(),done:false,created:Date.now(),...aiDraft[+c.dataset.k]};S.items.unshift(it);made.push(it);
+    const it={id:uid(),done:false,created:Date.now(),evId:"",cs:0,...aiDraft[+c.dataset.k]};
+    if(it.rem){it.cs=1;any=true}
+    S.items.unshift(it);
   });
-  if(made.some(x=>x.rem))askNotify();
-  micStop();setQ("");save();render();$("#dAi").close();toast("ثبت شد ✓");
-  (async()=>{for(const it of made)if(it.rem)await calSync(it)})();
+  if(any)askNotify();
+  micStop(true);setQ("");save();render();$("#dAi").close();toast("ثبت شد ✓");calFlush();
 };
 
 /* ---------- تنظیمات ---------- */
@@ -388,10 +467,17 @@ const THEMES={indigo:"#5b5bf0",emerald:"#10a37f",rose:"#e8456b",amber:"#e08a00",
 $("#sw").innerHTML=Object.entries(THEMES).map(([k,v])=>`<span data-v="${k}" style="background:${v}"></span>`).join("");
 $("#sw").onclick=e=>{const s=e.target.closest("span");if(s){S.theme=s.dataset.v;save();applyTheme()}};
 $("#dark").onclick=()=>{S.dark=!S.dark;save();applyTheme()};
-$("#setBtn").onclick=()=>{drawBk();drawCats();$("#key").value=S.key;$("#gcid").value=S.gcid||"";$("#gcal").checked=!!S.gcal;$("#dSet").showModal()};
-$("#sClose").onclick=()=>{S.key=$("#key").value.trim();S.gcid=$("#gcid").value.trim();S.gcal=$("#gcal").checked&&!!S.gcid;save();$("#dSet").close()};
+function openSettings(){drawBk();drawCats();$("#key").value=S.key||"";$("#gas").value=S.gas||"";$("#gsec").value=S.gsec||"";$("#gcal").checked=!!S.gcal;$("#dSet").showModal()}
+$("#setBtn").onclick=openSettings;
+function readFields(){S.key=$("#key").value.trim();S.gas=$("#gas").value.trim();S.gsec=$("#gsec").value.trim();S.bkDest=$("#bkDest").value}
+$("#sClose").onclick=()=>{
+  readFields();S.gcal=$("#gcal").checked&&gasReady();
+  if($("#gcal").checked&&!S.gcal)toast("برای تقویم ابتدا آدرس و رمز اسکریپت را وارد کنید",4000);
+  save();$("#dSet").close();calFlush();
+};
+$("#bkDest").onchange=()=>{S.bkDest=$("#bkDest").value;save()};
 function drawCats(){
-  $("#catL").innerHTML=S.cats.map(c=>`<div class="li"><span>${c.icon} ${c.name}</span>${S.cats.length>1?`<button data-d="${c.id}">حذف</button>`:""}</div>`).join("");
+  $("#catL").innerHTML=S.cats.map(c=>`<div class="li"><span>${esc(c.icon)} ${esc(c.name)}</span>${S.cats.length>1?`<button data-d="${esc(c.id)}">حذف</button>`:""}</div>`).join("");
 }
 $("#catL").onclick=e=>{
   const id=e.target.dataset.d;if(!id)return;
@@ -401,58 +487,188 @@ $("#catL").onclick=e=>{
 };
 $("#cAdd").onclick=()=>{
   const n=$("#cName").value.trim();if(!n)return;
-  S.cats.push({id:uid(),name:n,icon:$("#cIcon").value||"📌",color:$("#cCol").value});
+  S.cats.push({id:uid(),name:n.slice(0,40),icon:($("#cIcon").value||"📌").slice(0,8),color:$("#cCol").value});
   $("#cName").value="";save();drawCats();render();
 };
-/* ---------- پشتیبان‌گیری خودکار ---------- */
-// ۱) نسخه‌های داخلی (۵ نسخه آخر، قدیمی‌ترین جایگزین می‌شود) در IndexedDB
-// ۲) اگر مرورگر اجازه دهد: یک فایل ideas-backup.json در پوشه‌ای که شما انتخاب کرده‌اید، با هر خروج/تغییر جایگزین می‌شود
+
+/* ---------- اتصال به گوگل از طریق Apps Script (بدون Google Cloud Console) ---------- */
+const gasReady=()=>/^https:\/\/script\.google\.com\/.+\/exec$/.test(S.gas||"")&&!!S.gsec;
+async function gas(payload,keep){
+  const body=JSON.stringify({...payload,secret:S.gsec}); // بدون هدر Content-Type تا درخواست ساده بماند و preflight نخواهد
+  const ka=!!keep&&new Blob([body]).size<60000;
+  const r=await fetch(S.gas,{method:"POST",body,keepalive:ka});
+  let j;try{j=await r.json()}catch{throw new Error("پاسخ نامعتبر از اسکریپت (آدرس /exec و دسترسی «Anyone» را بررسی کنید)")}
+  if(!j.ok)throw new Error(j.error==="auth"?"رمز اشتباه است":(j.error||"خطا در اسکریپت"));
+  return j;
+}
+const errMsg=e=>e.name==="TypeError"?"اتصال برقرار نشد (اینترنت یا فیلترشکن را بررسی کنید)":(e.message||"خطا");
+$("#gasTest").onclick=async()=>{
+  readFields();if(!gasReady())return toast("آدرس (پایان‌یافته با /exec) و رمز را وارد کنید",3500);
+  try{await gas({action:"ping"});save();toast("اتصال برقرار است ✓")}catch(e){toast(errMsg(e),5000)}
+};
+$("#calAll").onclick=()=>{
+  readFields();if(!gasReady())return toast("ابتدا آدرس و رمز اسکریپت را وارد کنید",3500);
+  S.gcal=true;$("#gcal").checked=true;
+  S.items.forEach(i=>{if(i.rem&&!i.done)i.cs=1});save();calFlush(true);
+};
+
+/* ---------- یادآور در تقویم گوگل (از طریق اسکریپت؛ با صف و تلاش مجدد) ---------- */
+let calBusy=false;
+async function calFlush(manual){
+  if(!S.gcal||!gasReady()||calBusy)return;
+  calBusy=true;let n=0,failed=false;
+  try{
+    while(S.calDel.length){await gas({action:"cal",op:"del",ev:S.calDel[0]});S.calDel.shift();save();n++}
+    for(const it of S.items.filter(i=>i.cs)){
+      if(!S.items.includes(it))continue;
+      if(!it.rem){if(it.evId){await gas({action:"cal",op:"del",ev:it.evId});n++}it.evId="";it.cs=0;save();continue}
+      const st=new Date(it.rem);
+      const j=await gas({action:"cal",op:"set",ev:it.evId||"",title:it.text.split("\n")[0].slice(0,100),desc:it.text,start:st.toISOString(),end:new Date(+st+18e5).toISOString()});
+      it.evId=j.ev;it.cs=0;save();n++;
+    }
+    if(n)toast("تقویم گوگل به‌روز شد 📅");else if(manual)toast("چیزی برای همگام‌سازی نبود");
+  }catch(e){failed=true;console.warn(e);toast("ثبت در تقویم ناموفق بود؛ بعداً دوباره تلاش می‌شود ("+errMsg(e).slice(0,80)+")",5000)}
+  calBusy=false;
+  if(!failed&&(S.calDel.length||S.items.some(i=>i.cs)))setTimeout(calFlush,500);
+}
+
+/* ---------- فایل تقویم (.ics) و لینک تقویم گوگل (بدون API) ---------- */
+function icsFor(text,iso){
+  const st=new Date(iso),en=new Date(+st+18e5);
+  const e2=s=>String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n");
+  const title=text.split("\n")[0].slice(0,100);
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ideas-app//FA","BEGIN:VEVENT","UID:"+uid()+"@ideas-app","DTSTAMP:"+icsZ(new Date()),"DTSTART:"+icsZ(st),"DTEND:"+icsZ(en),
+    "SUMMARY:"+e2(title),"DESCRIPTION:"+e2(text),
+    "BEGIN:VALARM","TRIGGER:PT0S","ACTION:DISPLAY","DESCRIPTION:"+e2(title),"END:VALARM",
+    "BEGIN:VALARM","TRIGGER:-PT30M","ACTION:DISPLAY","DESCRIPTION:"+e2(title),"END:VALARM",
+    "END:VEVENT","END:VCALENDAR"].join("\r\n");
+}
+$("#eIcs").onclick=()=>{
+  const v=$("#eRem").value,txt=$("#eText").value.trim();
+  if(!v)return toast("ابتدا زمان را انتخاب کنید");if(!txt)return toast("متن خالی است");
+  const f=new Blob([icsFor(txt,v)],{type:"text/calendar"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download="reminder.ics";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000);toast("فایل را باز کنید تا در تقویم دستگاه ثبت شود",4000);
+};
+$("#eGcal").onclick=()=>{
+  const v=$("#eRem").value;if(!v)return toast("ابتدا زمان را انتخاب کنید");
+  const st=new Date(v),en=new Date(+st+18e5),txt=$("#eText").value.trim();
+  open("https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(txt.split("\n")[0].slice(0,100))+"&details="+encodeURIComponent(txt)+"&dates="+icsZ(st)+"/"+icsZ(en),"_blank");
+};
+
+/* ---------- پشتیبان‌گیری ---------- */
+// نسخه‌های داخلی: IndexedDB، حداکثر ۵ نسخه؛ هر نسخه حالت پایانی یک بازه ≥۶ ساعته
+// حافظه دستگاه: فقط در مرورگرهایی که showDirectoryPicker دارند (کروم/اج کامپیوتر): زیرپوشه ideas-backup ساخته و فایل در آن جایگزین می‌شود
+// درایو: از طریق Apps Script (فایل ideas-backup.json در پوشه ideas-backup درایو، جایگزین می‌شود)
 const idb=(()=>{let p;const open=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open("ideas_db",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
   const tx=async(m,f)=>{const d=await open();return new Promise((res,rej)=>{const t=d.transaction("kv",m),q=f(t.objectStore("kv"));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})};
   return{get:k=>tx("readonly",s=>s.get(k)),set:(k,v)=>tx("readwrite",s=>s.put(v,k))}})();
-const snapshot=()=>JSON.stringify((({key,...r})=>({app:"ideas",v:3,...r}))(S),null,2); // کلید Gemini در پشتیبان ذخیره نمی‌شود
+const snapshot=()=>JSON.stringify((({key,gsec,...r})=>({app:"ideas",v:3,...r}))(S),null,2); // کلید Gemini و رمز اسکریپت در پشتیبان نمی‌آیند
+const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return h+":"+s.length};
 const canDir="showDirectoryPicker" in window;
-let dirH=null,bkT=null,bkMode="";
-function schedBk(){clearTimeout(bkT);bkT=setTimeout(backupNow,4000)}
+let dirH=null,bkT=null,bkMode="",lastExit=0,drvBusy=false;
+function schedBk(){clearTimeout(bkT);bkT=setTimeout(()=>backupNow(false),4000)}
 function bkShow(on,mode,msg,btn){bkMode=mode||"";$("#bkBar").style.display=on?"flex":"none";if(on){$("#bkMsg").textContent=msg;$("#bkAllow").textContent=btn}}
-async function backupNow(){
-  const data=snapshot();
-  try{const ring=(await idb.get("ring"))||[];if(!ring[0]||ring[0].d!==data){ring.unshift({t:Date.now(),d:data});await idb.set("ring",ring.slice(0,5))}}catch(e){console.warn(e)}
+async function ringSave(data,force){
+  try{
+    const ring=(await idb.get("ring"))||[],now=Date.now();
+    if(ring[0]&&ring[0].d===data)return;
+    if(!force&&ring[0]&&now-(ring[0].s||ring[0].t)<RING_GAP)ring[0]={s:ring[0].s||ring[0].t,t:now,d:data};
+    else ring.unshift({s:now,t:now,d:data});
+    await idb.set("ring",ring.slice(0,5));
+  }catch(e){console.warn(e)}
+}
+async function deviceBackup(data){
   if(!dirH)return false;
   try{
     if(await dirH.queryPermission({mode:"readwrite"})!=="granted"){bkShow(true,"perm","برای ادامه پشتیبان‌گیری خودکار در پوشه، یک‌بار اجازه بدهید","اجازه");return false}
-    const w=await(await dirH.getFileHandle("ideas-backup.json",{create:true})).createWritable();
+    const w=await(await dirH.getFileHandle(BK_FILE,{create:true})).createWritable();
     await w.write(data);await w.close();
     localStorage.setItem("idea_lastbk",Date.now());if(bkMode==="perm")bkShow(false);return true;
   }catch(e){console.warn(e);return false}
 }
-async function manualBackup(){
-  if(dirH&&await backupNow())return toast("در پوشه ذخیره شد ✓");
-  const file=new File([snapshot()],"ideas-backup.json",{type:"application/json"});
+async function driveBackup(data,o={}){
+  if(!gasReady()||drvBusy)return false;
+  const hs=hash(data);
+  if(!o.force&&localStorage.getItem("idea_drvhash")===hs)return true;
+  drvBusy=true;
+  try{
+    await gas({action:"backup",content:data},o.keep);
+    localStorage.setItem("idea_drvhash",hs);localStorage.setItem("idea_lastdrv",Date.now());return true;
+  }catch(e){console.warn(e);if(o.manual)throw e;return false}
+  finally{drvBusy=false}
+}
+async function backupNow(exit){
+  const data=snapshot(),dst=S.bkDest||"both";
+  const jobs=[ringSave(data)];
+  if(dst==="device"||dst==="both")jobs.push(deviceBackup(data));
+  if(exit&&(dst==="drive"||dst==="both"))jobs.push(driveBackup(data,{keep:true}));
+  await Promise.all(jobs);
+}
+async function devManual(){
+  const data=snapshot();await ringSave(data);
+  if(dirH){try{if(await dirH.queryPermission({mode:"readwrite"})!=="granted")await dirH.requestPermission({mode:"readwrite"})}catch{}
+    if(await deviceBackup(data))return toast("در پوشه "+BK_DIR+" ذخیره شد ✓")}
+  const file=new File([data],BK_FILE,{type:"application/json"});
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"پشتیبان ایده‌ها"});localStorage.setItem("idea_lastbk",Date.now());return}}
   catch(e){if(e.name==="AbortError")return}
-  const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;a.click();localStorage.setItem("idea_lastbk",Date.now());
+  const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+  localStorage.setItem("idea_lastbk",Date.now());toast("فایل دانلود شد");
 }
 async function drawBk(){
-  const lb=+localStorage.getItem("idea_lastbk")||0;
-  $("#bkStatus").textContent=(dirH?"پوشه: «"+dirH.name+"» — فایل ideas-backup.json با هر خروج و هر تغییر با نسخه جدید جایگزین می‌شود. ":canDir?"هنوز پوشه‌ای انتخاب نشده است. ":"این مرورگر انتخاب پوشه را پشتیبانی نمی‌کند؛ با «پشتیبان‌گیری الان» فایل را به Files/Drive بفرستید یا دانلود کنید. ")+(lb?"آخرین پشتیبان فایل: "+fmt(lb):"");
+  const lb=+localStorage.getItem("idea_lastbk")||0, ld=+localStorage.getItem("idea_lastdrv")||0;
+  $("#bkDest").value=S.bkDest||"both";
+  $("#devStatus").textContent=dirH
+    ?`پوشه «${BK_DIR}» (داخل «${localStorage.getItem("idea_dirparent")||"…"}») — فایل ${BK_FILE} با هر خروج جایگزین می‌شود.`+(lb?" آخرین ذخیره: "+fmt(lb):"")
+    :canDir?`هنوز محلی انتخاب نشده. با «انتخاب محل پوشه» یک پوشه بدهید؛ برنامه خودش زیرپوشه ${BK_DIR} را داخل آن می‌سازد (خود Documents یا Downloads را کروم نمی‌پذیرد؛ یک زیرپوشه انتخاب کنید).`
+    :"این مرورگر (مثل کروم اندروید و آیفون) اجازه نوشتن خودکار در پوشه را نمی‌دهد. «ذخیره روی دستگاه» فایل را با منوی اشتراک‌گذاری یا دانلود ذخیره می‌کند (دستی). برای پشتیبان خودکار روی موبایل از درایو استفاده کنید."+(lb?" آخرین ذخیره: "+fmt(lb):"");
   $("#pickDir").style.display=canDir?"":"none";
+  $("#drvStatus").textContent=gasReady()
+    ?`فایل ${BK_FILE} در پوشه ${BK_DIR} درایو شما جایگزین می‌شود (خود درایو نسخه‌های قبلی فایل را هم نگه می‌دارد).`+(ld?" آخرین موفق: "+fmt(ld):"")
+    :"ابتدا آدرس و رمز اسکریپت را در بخش «اتصال به گوگل» وارد کنید.";
   let ring=[];try{ring=(await idb.get("ring"))||[]}catch{}
   $("#ringL").innerHTML=ring.map((r,i)=>`<div class="li"><span>${fmt(r.t)}</span><button data-r="${i}" style="color:var(--ac)">بازیابی</button></div>`).join("")||'<div class="hint">هنوز نسخه‌ای نیست.</div>';
 }
 function applyBackup(d){
-  if(!Array.isArray(d.items)||!Array.isArray(d.cats))throw 0;
-  S=Object.assign(S,d,{key:S.key});delete S.app;delete S.v;save();applyTheme();render();drawCats();
+  if(!d||!Array.isArray(d.items)||!Array.isArray(d.cats))throw 0;
+  const cats=normCats(d.cats),items=normItems(d.items);
+  if(!cats.length)throw 0;
+  ringSave(snapshot(),true); // نسخه وضعیت فعلی قبل از بازیابی (برگشت‌پذیر)
+  const keep={key:S.key,gsec:S.gsec,gas:S.gas||d.gas};
+  S=Object.assign(S,d,{cats,items},keep);delete S.app;delete S.v;
+  const ids=new Set(cats.map(c=>c.id));S.items.forEach(i=>{if(!ids.has(i.cat))i.cat=cats[0].id});
+  if(!Array.isArray(S.calDel))S.calDel=[];
+  save();applyTheme();render();drawCats();drawBk();
 }
 $("#pickDir").onclick=async()=>{
-  try{dirH=await showDirectoryPicker({id:"ideas-backup",mode:"readwrite",startIn:"documents"});await idb.set("dir",dirH);bkShow(false);await backupNow();toast("پوشه انتخاب شد ✓")}
-  catch(e){if(e.name!=="AbortError")toast("انتخاب پوشه در این دستگاه ممکن نشد")}
+  try{
+    const parent=await showDirectoryPicker({id:"ideas-backup",mode:"readwrite",startIn:"documents"});
+    dirH=parent.name===BK_DIR?parent:await parent.getDirectoryHandle(BK_DIR,{create:true});
+    localStorage.setItem("idea_dirparent",parent.name);await idb.set("dir",dirH);bkShow(false);
+    toast(await deviceBackup(snapshot())?"پوشه "+BK_DIR+" آماده شد و پشتیبان ذخیره شد ✓":"پوشه انتخاب شد ولی نوشتن ممکن نشد");
+  }catch(e){
+    if(e.name==="SecurityError")toast("مرورگر این پوشه را مجاز نمی‌داند؛ یک زیرپوشه انتخاب کنید",5000);
+    else if(e.name!=="AbortError")toast("انتخاب پوشه در این دستگاه ممکن نشد");
+  }
   drawBk();
 };
-$("#bkNow").onclick=async()=>{await manualBackup();drawBk()};
+$("#devNow").onclick=async()=>{await devManual();drawBk()};
+$("#drvNow").onclick=async()=>{
+  readFields();if(!gasReady())return toast("ابتدا آدرس و رمز اسکریپت را وارد کنید",3500);
+  try{await driveBackup(snapshot(),{force:true,manual:true});toast("روی درایو ذخیره شد ✓")}catch(e){toast(errMsg(e),5000)}
+  drawBk();
+};
+$("#drvGet").onclick=async()=>{
+  readFields();if(!gasReady())return toast("ابتدا آدرس و رمز اسکریپت را وارد کنید",3500);
+  try{
+    const j=await gas({action:"get"});if(!j.content)return toast("هنوز فایلی در درایو نیست");
+    if(!confirm("اطلاعات فعلی با پشتیبان درایو جایگزین شود؟"))return;
+    applyBackup(JSON.parse(j.content));toast("بازیابی شد ✓");
+  }catch(e){toast(e.name==="SyntaxError"||e===0?"فایل پشتیبان معتبر نیست":errMsg(e),5000)}
+};
 $("#bkAllow").onclick=async()=>{
-  if(bkMode==="perm"){try{if(await dirH.requestPermission({mode:"readwrite"})==="granted"){bkShow(false);await backupNow();toast("پشتیبان‌گیری فعال شد ✓")}}catch{}}
-  else{await manualBackup();bkShow(false)}
+  if(bkMode==="perm"){try{if(await dirH.requestPermission({mode:"readwrite"})==="granted"){bkShow(false);await backupNow(false);toast("پشتیبان‌گیری فعال شد ✓")}}catch{}}
+  else{await devManual();bkShow(false)}
 };
 $("#ringL").onclick=async e=>{
   const b=e.target.closest("[data-r]");if(!b||!confirm("اطلاعات فعلی با این نسخه جایگزین شود؟"))return;
@@ -464,81 +680,42 @@ $("#file").onchange=async e=>{
   catch{toast("فایل پشتیبان معتبر نیست")}
   e.target.value="";
 };
-// هنگام خروج یا رفتن به پس‌زمینه
-document.addEventListener("visibilitychange",()=>{if(document.hidden)backupNow()});
-addEventListener("pagehide",backupNow);
-(async()=>{
-  try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch{}
-  try{dirH=(await idb.get("dir"))||null}catch{}
-  if(dirH){try{if(await dirH.queryPermission({mode:"readwrite"})!=="granted")bkShow(true,"perm","برای ادامه پشتیبان‌گیری خودکار در پوشه، یک‌بار اجازه بدهید","اجازه")}catch{dirH=null}}
-  else if(S.items.length&&Date.now()-(+localStorage.getItem("idea_lastbk")||0)>7*864e5)bkShow(true,"manual","بیش از ۷ روز است پشتیبان فایل نگرفته‌اید","پشتیبان بگیر");
-  backupNow();
-})();
+// هنگام خروج یا رفتن به پس‌زمینه: ذخیره پیش‌نویس + پشتیبان خودکار (دستگاه و/یا درایو طبق تنظیمات)
+function onExit(){const n=Date.now();if(n-lastExit<2000)return;lastExit=n;saveDraft();backupNow(true)}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)onExit()});
+addEventListener("pagehide",onExit);
+addEventListener("online",()=>{calFlush();const d=S.bkDest||"both";if(d==="drive"||d==="both")driveBackup(snapshot())});
 
 /* ---------- یادآور (فقط تا وقتی صفحه باز است) ---------- */
 function askNotify(){if("Notification" in window&&Notification.permission==="default")Notification.requestPermission()}
-const fired=new Set();
+async function notify(text){
+  try{
+    if(!("Notification" in window)||Notification.permission!=="granted")return;
+    const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();
+    if(reg&&reg.showNotification)await reg.showNotification("یادآور",{body:text,icon:"icon-192.png"}); // در اندروید new Notification کار نمی‌کند
+    else new Notification("یادآور",{body:text});
+  }catch(e){console.warn(e)}
+}
+const fired=new Set();let sig="";
 setInterval(()=>{
   const now=Date.now();
   S.items.forEach(i=>{
-    if(i.done||!i.rem||fired.has(i.id+i.rem))return;
-    const t=new Date(i.rem).getTime();
-    if(t<=now&&now-t<6e4*10){
-      fired.add(i.id+i.rem);toast("⏰ "+i.text);
-      if("Notification" in window&&Notification.permission==="granted")new Notification("یادآور",{body:i.text});
-    }
+    try{
+      if(i.done||!i.rem||fired.has(i.id+i.rem))return;
+      const t=new Date(i.rem).getTime();
+      if(t<=now&&now-t<6e4*10){fired.add(i.id+i.rem);toast("⏰ "+i.text,5000);notify(i.text)}
+    }catch(e){console.warn(e)}
   });
-  render();
+  const s=new Date().toDateString()+"|"+S.items.filter(i=>i.rem&&!i.done&&new Date(i.rem)<now).map(i=>i.id).join();
+  if(s!==sig){sig=s;render()}
 },30000);
 
-/* ---------- کمکی‌ها: رشد خودکار کادر، یادآور ---------- */
-let editRm=0;
-function grow(el){el.style.height="auto";el.style.height=Math.min(el.scrollHeight,Math.round(innerHeight*.5))+"px"}
-function setQ(v){const q=$("#q");q.value=v;grow(q);saveDraft()}
+/* ---------- یادآور: انتخاب بله/خیر ---------- */
 function drawRm(){
   document.querySelectorAll("#eRm button").forEach(b=>b.classList.toggle("on",+b.dataset.r===editRm));
   $("#eRemBox").style.display=editRm?"":"none";
 }
 $("#eRm").onclick=e=>{const b=e.target.closest("[data-r]");if(b){editRm=+b.dataset.r;drawRm()}};
-const localISO=d=>{const p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:00`};
-$("#eGcal").onclick=()=>{
-  const v=$("#eRem").value;if(!v)return toast("ابتدا زمان را انتخاب کنید");
-  const st=new Date(v),en=new Date(+st+18e5),z=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,"");
-  const txt=$("#eText").value.trim();
-  open("https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(txt.split("\n")[0].slice(0,100))+"&details="+encodeURIComponent(txt)+"&dates="+z(st)+"/"+z(en),"_blank");
-};
-
-/* ---------- تقویم گوگل (Google Calendar API + Google Identity Services) ---------- */
-const GAPI="https://www.googleapis.com/calendar/v3/calendars/primary/events";
-let gTok=null,gExp=0;
-function gToken(){
-  return new Promise((res,rej)=>{
-    if(gTok&&Date.now()<gExp-60000)return res(gTok);
-    if(!window.google||!google.accounts)return rej(new Error("gsi"));
-    google.accounts.oauth2.initTokenClient({
-      client_id:S.gcid,scope:"https://www.googleapis.com/auth/calendar.events",
-      callback:r=>{if(r.error)return rej(new Error(r.error));gTok=r.access_token;gExp=Date.now()+r.expires_in*1000;res(gTok)},
-      error_callback:e=>rej(new Error(e.type||"auth"))
-    }).requestAccessToken({prompt:""});
-  });
-}
-async function calSync(it){
-  if(!S.gcid||!S.gcal)return;
-  if(!it.rem&&!it.evId)return;
-  try{
-    const h={Authorization:"Bearer "+await gToken(),"Content-Type":"application/json"};
-    if(!it.rem){await fetch(GAPI+"/"+it.evId,{method:"DELETE",headers:h});it.evId="";save();return}
-    const tz=Intl.DateTimeFormat().resolvedOptions().timeZone,st=new Date(it.rem);
-    const body=JSON.stringify({
-      summary:it.text.split("\n")[0].slice(0,100),description:it.text,
-      start:{dateTime:localISO(st),timeZone:tz},end:{dateTime:localISO(new Date(+st+18e5)),timeZone:tz},
-      reminders:{useDefault:false,overrides:[{method:"popup",minutes:0},{method:"popup",minutes:30}]}});
-    let r=it.evId?await fetch(GAPI+"/"+it.evId,{method:"PATCH",headers:h,body}):null;
-    if(!r||!r.ok)r=await fetch(GAPI,{method:"POST",headers:h,body});
-    const j=await r.json();if(!r.ok)throw new Error(j.error&&j.error.message);
-    it.evId=j.id;save();toast("در تقویم گوگل ثبت شد 📅");
-  }catch(e){console.warn(e);toast("ثبت در تقویم گوگل ناموفق بود (تنظیمات را بررسی کنید)")}
-}
 
 /* ---------- ذخیره خودکار پیش‌نویس (با خروج و بازگشت یا بسته‌شدن تب از بین نمی‌رود) ---------- */
 function saveDraft(){
@@ -549,18 +726,15 @@ function saveDraft(){
   }catch{}
 }
 ["input","change","click"].forEach(t=>document.addEventListener(t,saveDraft));
-$("#dEdit").addEventListener("close",saveDraft);
-addEventListener("pagehide",saveDraft);
-document.addEventListener("visibilitychange",()=>{if(document.hidden)saveDraft()});
 function restoreDraft(){
   try{
     const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||"null");if(!d)return;
-    if(d.q)setQ(d.q);
+    if(d.q){$("#q").value=String(d.q);grow($("#q"))}
     if(d.edit){
       const e=d.edit;editId=e.id&&S.items.some(x=>x.id===e.id)?e.id:null;
       $("#eTitle").textContent=editId?"ویرایش":"کار جدید";
-      $("#eText").value=e.text||"";$("#eRem").value=e.rem||"";editPri=e.pri||3;editRm=e.rm?1:0;
-      $("#eCat").innerHTML=S.cats.map(c=>`<option value="${c.id}">${c.icon} ${c.name}</option>`).join("");
+      $("#eText").value=String(e.text||"");$("#eRem").value=REM_RE.test(e.rem||"")?e.rem:"";editPri=Math.min(5,Math.max(1,+e.pri||3));editRm=e.rm?1:0;
+      $("#eCat").innerHTML=catOpts();
       $("#eCat").value=S.cats.some(c=>c.id===e.cat)?e.cat:S.cats[0].id;
       $("#eDel").style.display=editId?"":"none";
       drawPri();drawRm();$("#dEdit").showModal();grow($("#eText"));
@@ -572,6 +746,15 @@ function restoreDraft(){
 load();applyTheme();
 $("#today").textContent=fmt(new Date(),false);
 render();restoreDraft();
+(async()=>{
+  try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch{}
+  try{dirH=(await idb.get("dir"))||null}catch{}
+  if(dirH){try{if(await dirH.queryPermission({mode:"readwrite"})!=="granted")bkShow(true,"perm","برای ادامه پشتیبان‌گیری خودکار در پوشه، یک‌بار اجازه بدهید","اجازه")}catch{dirH=null}}
+  else if(!gasReady()&&S.items.length&&Date.now()-(+localStorage.getItem("idea_lastbk")||0)>7*864e5)bkShow(true,"manual","بیش از ۷ روز است پشتیبان فایل نگرفته‌اید","پشتیبان بگیر");
+  backupNow(false);
+  const d=S.bkDest||"both";if(d==="drive"||d==="both")driveBackup(snapshot()); // اگر دفعه قبل روی درایو کامل نشده بود، الان
+  calFlush();
+})();
 
 /* ---------- PWA ---------- */
 let dip=null;
